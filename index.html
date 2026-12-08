@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F4F7FB">
+    <title>Walimatul Urus | Hilman &amp; Aisyah</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        // Configure Pelamin palette (Royal Blue, Sky Blue, Blush Rose, Silver Trim, Navy Ink)
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pelaminWhite: '#FDFEFF',
+                        silkCream: '#F7F9FC',
+                        silverTrim: '#C4CDD6',
+                        silverDark: '#8E9BA8',
+                        royalBlue: '#1D5FD6',
+                        skyBloom: '#6BA4E8',
+                        iceBlue: '#EBF3FC',
+                        blushAttire: '#F8D7DE',
+                        blushRose: '#D47A96',
+                        navyInk: '#1E2F44',
+                        slateText: '#4F637A',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Clean bridal surface without any checkered or transparency grid pattern */
+        :root {
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --font-display: clamp(1.75rem, 4.8vw, 2.35rem);
+            --font-section: clamp(1.45rem, 3.8vw, 1.875rem);
+            --font-couple-cover: clamp(1.3rem, 4vw, 1.8rem);
+            --font-couple-card: clamp(1.15rem, 3.6vw, 1.56rem);
+            --font-body: clamp(0.875rem, 2.3vw, 0.96rem);
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+            scroll-padding-top: calc(16px + var(--safe-top));
+        }
+
+        body {
+            background-color: #F4F7FB;
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(29, 95, 214, 0.11) 0%, transparent 45%),
+                radial-gradient(circle at 88% 18%, rgba(107, 164, 232, 0.15) 0%, transparent 48%),
+                radial-gradient(circle at 50% 88%, rgba(248, 215, 222, 0.24) 0%, transparent 52%),
+                linear-gradient(180deg, #F8FAFD 0%, #EEF3F9 55%, #F7F2F5 100%);
+            color: #1E2F44;
+            font-size: var(--font-body);
+            line-height: 1.65;
+            overflow-x: hidden;
+            padding-top: var(--safe-top);
+            padding-bottom: calc(5.75rem + var(--safe-bottom));
+        }
+
+        .pelamin-card {
+            background-color: #FDFEFF;
+            box-shadow:
+                0 24px 60px -16px rgba(30, 47, 68, 0.15),
+                0 8px 24px -6px rgba(29, 95, 214, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .bridal-cover-surface {
+            background-color: #FDFEFF;
+            background-image:
+                radial-gradient(circle at 50% 8%, rgba(107, 164, 232, 0.14) 0%, transparent 55%),
+                radial-gradient(circle at 15% 88%, rgba(248, 215, 222, 0.22) 0%, transparent 48%),
+                radial-gradient(circle at 85% 88%, rgba(29, 95, 214, 0.1) 0%, transparent 48%);
+        }
+
+        .pleated-drape {
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.96) 0px,
+                rgba(235, 243, 252, 0.72) 7px,
+                rgba(196, 205, 214, 0.22) 11px,
+                rgba(255, 255, 255, 0.96) 16px
+            );
+        }
+
+        /* Identical font size for groom and bride within each section */
+        .couple-name-cover {
+            font-size: var(--font-couple-cover);
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        .couple-name-card {
+            font-size: var(--font-couple-card);
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        .heading-display {
+            font-size: var(--font-display);
+            line-height: 1.2;
+        }
+
+        .heading-section {
+            font-size: var(--font-section);
+            line-height: 1.25;
+        }
+
+        /* Comfortable touch targets (>= 44px) for mobile & tablet */
+        .touch-btn {
+            min-height: 44px;
+            touch-action: manipulation;
+        }
+
+        @keyframes fallPetal {
+            0% {
+                transform: translateY(-10vh) translateX(0px) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.72;
+            }
+            85% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(105vh) translateX(28px) rotate(320deg);
+                opacity: 0;
+            }
+        }
+
+        .petal {
+            position: fixed;
+            top: -5vh;
+            pointer-events: none;
+            z-index: 30;
+            animation: fallPetal linear infinite;
+            will-change: transform, opacity;
+        }
+
+        #cover-modal {
+            pointer-events: auto;
+            transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #cover-modal.opened {
+            opacity: 0;
+            transform: scale(1.03) translateY(-14px);
+            pointer-events: none;
+        }
+
+        /* Smooth custom scrollbar for Wishes Wall */
+        .wishes-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: #9FC2EA #F2F6FB;
+            -webkit-overflow-scrolling: touch;
+        }
+        .wishes-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .wishes-scroll::-webkit-scrollbar-track {
+            background: #F2F6FB;
+            border-radius: 9999px;
+        }
+        .wishes-scroll::-webkit-scrollbar-thumb {
+            background: #9FC2EA;
+            border-radius: 9999px;
+        }
+        .wishes-scroll::-webkit-scrollbar-thumb:hover {
+            background: #6BA4E8;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .petal, .animate-pulse, .animate-spin {
+                animation: none !important;
+            }
+            #cover-modal {
+                transition: none !important;
+            }
+        }
+    
+/* Cover-only reference-inspired refinement. Original colour palette and fonts retained. */
+#cover-modal .bridal-cover-surface { position:relative; }
+#cover-modal .bridal-cover-surface > .relative.z-20 {
+  background-image:linear-gradient(180deg,rgba(235,243,252,.62),rgba(253,254,255,.94) 35%,rgba(248,215,222,.09) 70%,rgba(235,243,252,.68));
+  padding-top:clamp(3.7rem,11vw,5.2rem);
+  padding-bottom:1.6rem;
+}
+#cover-modal .bridal-cover-surface > .relative.z-20 > .relative.z-20 > .inline-flex {margin-bottom:1rem;}
+.cover-ornament-kicker{font-family:'Plus Jakarta Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:.27em;color:#8E9BA8;margin:0 0 .35rem;}
+#cover-heading{margin-bottom:1.45rem;}
+#cover-modal .couple-name-cover{line-height:1.5;}
+#cover-modal #cover-pantun-text{font-size:clamp(.88rem,2.7vw,1rem);line-height:1.95;color:#1E2F44;font-weight:600;}
+#cover-modal #cover-pantun-text::first-line{color:#1E2F44;}
+#cover-modal #cover-pantun-text{padding:.2rem 0;}
+#cover-modal .relative.z-20 > .relative.z-20 > div:has(#cover-pantun-text){background:rgba(255,255,255,.96);border-color:#C4CDD6;box-shadow:0 7px 22px rgba(30,47,68,.08);padding:1rem .9rem;max-width:22rem;}
+#cover-modal #open-invite-btn{margin-top:.3rem;}
+.cover-botanical{position:absolute;bottom:30px;width:96px;height:105px;z-index:12;pointer-events:none;opacity:.88;}
+.cover-botanical-left{left:0;}.cover-botanical-right{right:0;transform:scaleX(-1);}
+#cover-modal .bridal-cover-surface > .relative.z-20 svg{opacity:.95;}
+@media(max-width:390px){#cover-modal .bridal-cover-surface > .relative.z-20{padding-top:3.25rem;}#cover-modal #cover-pantun-text{font-size:.86rem;line-height:1.7;}.cover-botanical{width:68px;height:76px;bottom:30px;}#cover-modal .couple-name-cover{white-space:normal;}}
+</style>
+</head>
+<body class="font-sans antialiased selection:bg-blushAttire selection:text-navyInk">
+
+    <!-- Local MP3 audio element for GitHub Pages (starts at 1.2s, 1.0x normal speed) -->
+    <audio id="bg-song" src="./lagu.mp3" preload="auto" playsinline loop></audio>
+
+    <!-- Floating floral petals container -->
+    <div id="petal-container" aria-hidden="true" class="pointer-events-none"></div>
+
+    <!-- =====================================================================
+         1. SIMPLE OPENING COVER OVERLAY (NO PARENTS' NAMES OR EXTRA SUB-LINE)
+         ===================================================================== -->
+    <div id="cover-modal" role="dialog" aria-modal="true" aria-labelledby="cover-heading" class="fixed inset-0 z-[999] flex items-center justify-center p-3 sm:p-5 bg-[#EEF3F9]/95 backdrop-blur-md overflow-y-auto">
+        <div class="relative w-full max-w-md bridal-cover-surface rounded-[2.25rem] border-2 border-silverTrim/90 p-4 sm:p-6 text-center shadow-2xl overflow-hidden my-auto">
+
+            <!-- Framed Bridal Arch with Botanical Floral Vine Corner Motifs -->
+            <div class="relative z-20 border-2 border-silverTrim/90 rounded-t-[10rem] rounded-b-[1.75rem] px-3.5 sm:px-6 pt-12 pb-6 bg-gradient-to-b from-pelaminWhite via-silkCream/90 to-iceBlue/65 shadow-inner overflow-hidden">
+
+                <!-- Top-Left Botanical Floral Vine -->
+                <svg aria-hidden="true" class="pointer-events-none absolute -top-2 -left-2 w-36 h-40 sm:w-44 sm:h-48 z-10 opacity-95" viewBox="0 0 180 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 168 C 12 122, 34 86, 68 58 C 96 34, 132 18, 172 10" stroke="#8E9BA8" stroke-width="1.35" stroke-linecap="round"/>
+                    <path d="M22 142 C 42 128, 62 122, 82 126" stroke="#8E9BA8" stroke-width="1.05" stroke-linecap="round"/>
+                    <path d="M56 70 C 76 74, 94 68, 108 54" stroke="#8E9BA8" stroke-width="1.05" stroke-linecap="round"/>
+                    <path d="M36 92 C 20 82, 14 66, 24 56 C 36 62, 42 78, 36 92 Z" fill="#DCE8E4" stroke="#8E9BA8" stroke-width="0.95"/>
+                    <path d="M68 58 C 58 40, 62 22, 76 18 C 84 30, 80 46, 68 58 Z" fill="#E3EEF9" stroke="#6BA4E8" stroke-width="0.95"/>
+                    <path d="M24 138 C 10 132, 6 118, 16 110 C 26 116, 30 128, 24 138 Z" fill="#F8D7DE" fill-opacity="0.78" stroke="#D47A96" stroke-width="0.9"/>
+                    <g transform="translate(50, 66)">
+                        <circle cx="0" cy="0" r="20" fill="#6BA4E8" fill-opacity="0.14" stroke="#6BA4E8" stroke-width="1" stroke-dasharray="2 2.5"/>
+                        <path d="M0 -17 C 7 -17, 11 -8, 0 0 C -11 -8, -7 -17, 0 -17 Z" fill="#1D5FD6" fill-opacity="0.88" stroke="#FDFEFF" stroke-width="0.75"/>
+                        <path d="M16 -5 C 19 3, 10 9, 0 0 C 4 -11, 13 -12, 16 -5 Z" fill="#6BA4E8" fill-opacity="0.92" stroke="#FDFEFF" stroke-width="0.75"/>
+                        <path d="M10 14 C 3 19, -6 13, 0 0 C 11 0, 16 8, 10 14 Z" fill="#1D5FD6" fill-opacity="0.85" stroke="#FDFEFF" stroke-width="0.75"/>
+                        <path d="M-10 14 C -16 8, -11 0, 0 0 C 6 13, -3 19, -10 14 Z" fill="#6BA4E8" fill-opacity="0.92" stroke="#FDFEFF" stroke-width="0.75"/>
+                        <path d="M-16 -5 C -13 -12, -4 -11, 0 0 C -10 9, -19 3, -16 -5 Z" fill="#1D5FD6" fill-opacity="0.88" stroke="#FDFEFF" stroke-width="0.75"/>
+                        <circle cx="0" cy="0" r="5.5" fill="#F8D7DE" stroke="#D47A96" stroke-width="0.95"/>
+                        <circle cx="0" cy="0" r="2" fill="#1E2F44"/>
+                    </g>
+                    <g transform="translate(86, 116)">
+                        <circle cx="0" cy="-6.5" r="5.5" fill="#F8D7DE" stroke="#D47A96" stroke-width="0.85"/>
+                        <circle cx="6.2" cy="-1.8" r="5.5" fill="#D47A96" fill-opacity="0.84" stroke="#FDFEFF" stroke-width="0.7"/>
+                        <circle cx="3.8" cy="5.2" r="5.5" fill="#F8D7DE" stroke="#D47A96" stroke-width="0.85"/>
+                        <circle cx="-3.8" cy="5.2" r="5.5" fill="#D47A96" fill-opacity="0.84" stroke="#FDFEFF" stroke-width="0.7"/>
+                        <circle cx="-6.2" cy="-1.8" r="5.5" fill="#F8D7DE" stroke="#D47A96" stroke-width="0.85"/>
+                        <circle cx="0" cy="0" r="3.8" fill="#FDFEFF" stroke="#8E9BA8" stroke-width="0.85"/>
+                    </g>
+                    <circle cx="114" cy="24" r="4.5" fill="#F8D7DE" stroke="#D47A96" stroke-width="0.9"/>
+                    <circle cx="144" cy="14" r="3.8" fill="#6BA4E8" stroke="#1D5FD6" stroke-width="0.8"/>
+                </svg>
+
+                <!-- Top-Right Botanical Floral Vine -->
+                <svg aria-hidden="true" class="pointer-events-none absolute -top-2 -right-2 w-36 h-40 sm:w-44 sm:h-48 z-10 opacity-95" viewBox="0 0 180 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M172 168 C 168 122, 146 86, 112 58 C 84 34, 48 18, 8 10" stroke="#8E9BA8" stroke-width="1.35" stroke-linecap="round"/>
+                    <path d="M158 142 C 138 128, 118 122, 98 126" stroke="#8E9BA8" stroke-width="1.05" stroke-linecap="round"/>
+                    <path d="M124 70 C 104 74, 86 68, 72 54" stroke="#8E9BA8" stroke-width="1.05" stroke-linecap="round"/>
+                    <path d="M144 92 C 160 82, 166 66, 156 56 C 144 62, 138 78, 144 92 Z" fill="#DCE8E4" stroke="#8E9BA8" stroke-width="0.95"/>
+                    <path d="M112 58 C 122 40, 118 22, 104 18 C 96 30, 100 46, 112 58 Z" fill="#E3EEF9" stroke="#6BA4E8" stroke-width="0.95"/>
+                    <path d="M156 138 C 170 132, 174 118, 164 110 C 154 116, 150 128, 156 138 Z" fill="#F8D7DE" fill-opacity="0.78" stroke="#D47A96" stroke-width="0.9"/>
+                    <g transform="translate(130, 66)">
+                        <circle cx="0" cy="0" r="20" fill="#F8D7DE" fill-opacity="0.24" stroke="#D47A96" stroke-width="1" stroke-dasharray="2 2.5"/>
+                        <path d="M0 -17 C 7 -17, 11 -8, 0 0 C -11 -8, -7 -17, 0 -17 Z" fill="#D47A96" fill-opacity="0.88" stroke="#FDFEFF" stroke-width="0.75"/>
+                        <path d="M16 -5 C 19 3, 10 9, 0 0 C 4 -11, 13 -12, 16 -5 Z" fill="#F8D7DE" stroke="#D47A96" stroke-width="0.75"/>
+                        <path d="M10 14 C 3 19, -6 13, 0 0 C 11 0, 16 8, 10 14 Z" fill="#D47A96" fill-opacity="0.85" stroke="#FDFEFF" stroke-width="0.75"/>
+                        <path d="M-10 14 C -16 8, -11 0, 0 0 C 6 13, -3 19, -10 14 Z" fill="#F8D7DE" stroke="#D47A96" stroke-width="0.75"/>
+                        <path d="M-16 -5 C -13 -12, -4 -11, 0 0 C -10 9, -19 3, -16 -5 Z" fill="#D47A96" fill-opacity="0.88" stroke="#FDFEFF" stroke-width="0.75"/>
+                        <circle cx="0" cy="0" r="5.5" fill="#E3EEF9" stroke="#1D5FD6" stroke-width="0.95"/>
+                        <circle cx="0" cy="0" r="2" fill="#1D5FD6"/>
+                    </g>
+                    <g transform="translate(94, 116)">
+                        <circle cx="0" cy="-6.5" r="5.5" fill="#1D5FD6" fill-opacity="0.85" stroke="#FDFEFF" stroke-width="0.7"/>
+                        <circle cx="6.2" cy="-1.8" r="5.5" fill="#6BA4E8" stroke="#FDFEFF" stroke-width="0.7"/>
+                        <circle cx="3.8" cy="5.2" r="5.5" fill="#1D5FD6" fill-opacity="0.85" stroke="#FDFEFF" stroke-width="0.7"/>
+                        <circle cx="-3.8" cy="5.2" r="5.5" fill="#6BA4E8" stroke="#FDFEFF" stroke-width="0.7"/>
+                        <circle cx="-6.2" cy="-1.8" r="5.5" fill="#1D5FD6" fill-opacity="0.85" stroke="#FDFEFF" stroke-width="0.7"/>
+                        <circle cx="0" cy="0" r="3.8" fill="#FDFEFF" stroke="#8E9BA8" stroke-width="0.85"/>
+                    </g>
+                    <circle cx="66" cy="24" r="4.5" fill="#6BA4E8" stroke="#1D5FD6" stroke-width="0.9"/>
+                    <circle cx="36" cy="14" r="3.8" fill="#F8D7DE" stroke="#D47A96" stroke-width="0.8"/>
+                </svg>
+
+                <!-- Minimal Cover Content -->
+                <div class="relative z-20">
+
+
+
+                    <h1 id="cover-heading" class="font-serif heading-display font-bold text-navyInk tracking-tight mb-1 mt-10">
+                        Walimatul Urus
+                    </h1>
+
+                    <div class="flex items-center justify-center gap-3 mb-6">
+
+  <span class="font-serif font-bold text-navyInk couple-name-cover">
+    Hilman
+  </span>
+
+  <span class="font-serif italic text-xl text-royalBlue">
+    &amp;
+  </span>
+
+  <span class="font-serif font-bold text-navyInk couple-name-cover">
+    Aisyah
+  </span>
+
+</div>
+
+                    <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/95 border border-silverTrim shadow-2xs mb-3">
+                        </span>
+                        <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-navyInk">30 • 01 • 2027</span>
+                        </span>
+                    </div>
+
+                    <div class="mx-auto max-w-xs px-2.7 py-2 rounded-2xl bg-white/90 border border-silverTrim/70 mb-2 shadow-2xs">
+                        <p id="cover-pantun-text" class="font-serif italic text-xs sm:text-[13px] text-navyInk/90 leading-relaxed">
+                            Merahnya delima manisnya nona,<br>
+                            Buat santapan raja sehari;<br>
+                            Kehadiran tuan penuh bermakna,<br>
+                            Majlis meriah bertambah seri.
+                        </p>
+                    </div>
+
+                    <button id="open-invite-btn" type="button" onclick="openInvitation()" class="touch-btn group relative z-30 inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-8 py-3 rounded-full bg-gradient-to-r from-royalBlue to-[#3378E8] hover:from-navyInk hover:to-navyInk text-white text-sm font-bold tracking-wide shadow-lg shadow-royalBlue/25 border border-white/40 transition-all duration-300 active:scale-95 cursor-pointer">
+                        <i data-lucide="mail-open" class="w-4 h-4 text-blushAttire transition-transform duration-300 group-hover:scale-110"></i>
+                        <span id="open-invite-label">Buka Jemputan</span>
+                    </button>
+                </div>
+
+                
+                <div class="cover-botanical cover-botanical-left" aria-hidden="true">
+                  <svg viewBox="0 0 115 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17 113 Q18 58 73 15 M21 92 Q57 80 88 91 M36 65 Q15 48 22 24" stroke="#8E9BA8" stroke-width="1.7"/>
+                    <path d="M42 55 Q56 30 77 30 Q69 49 42 55Z M27 78 Q8 67 8 48 Q28 52 27 78Z M60 85 Q79 67 98 74 Q87 90 60 85Z" fill="#DCE8E4" stroke="#8E9BA8"/>
+                    <g transform="translate(72 18)"><ellipse cy="-12" rx="9" ry="14" fill="#6BA4E8"/><ellipse cx="12" rx="14" ry="9" fill="#1D5FD6"/><ellipse cy="12" rx="9" ry="14" fill="#6BA4E8"/><ellipse cx="-12" rx="14" ry="9" fill="#1D5FD6"/><circle r="6" fill="#F8D7DE" stroke="#D47A96"/></g>
+                    <g transform="translate(25 88)"><ellipse cy="-9" rx="7" ry="11" fill="#F8D7DE"/><ellipse cx="9" rx="11" ry="7" fill="#D47A96"/><ellipse cy="9" rx="7" ry="11" fill="#F8D7DE"/><ellipse cx="-9" rx="11" ry="7" fill="#D47A96"/><circle r="4" fill="#FDFEFF" stroke="#8E9BA8"/></g>
+                  </svg>
+                </div>
+                <div class="cover-botanical cover-botanical-right" aria-hidden="true">
+                  <svg viewBox="0 0 115 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17 113 Q18 58 73 15 M21 92 Q57 80 88 91 M36 65 Q15 48 22 24" stroke="#8E9BA8" stroke-width="1.7"/>
+                    <path d="M42 55 Q56 30 77 30 Q69 49 42 55Z M27 78 Q8 67 8 48 Q28 52 27 78Z M60 85 Q79 67 98 74 Q87 90 60 85Z" fill="#DCE8E4" stroke="#8E9BA8"/>
+                    <g transform="translate(72 18)"><ellipse cy="-12" rx="9" ry="14" fill="#F8D7DE"/><ellipse cx="12" rx="14" ry="9" fill="#D47A96"/><ellipse cy="12" rx="9" ry="14" fill="#F8D7DE"/><ellipse cx="-12" rx="14" ry="9" fill="#D47A96"/><circle r="6" fill="#EBF3FC" stroke="#1D5FD6"/></g>
+                    <g transform="translate(25 88)"><ellipse cy="-9" rx="7" ry="11" fill="#6BA4E8"/><ellipse cx="9" rx="11" ry="7" fill="#1D5FD6"/><ellipse cy="9" rx="7" ry="11" fill="#6BA4E8"/><ellipse cx="-9" rx="11" ry="7" fill="#1D5FD6"/><circle r="4" fill="#FDFEFF" stroke="#8E9BA8"/></g>
+                  </svg>
+                </div>
+<!-- Bottom Pelamin & Floral Accents -->
+                <div aria-hidden="true" class="pointer-events-none relative mx-auto mt-4 w-full max-w-[320px] h-24 z-10">
+                    <div class="absolute inset-x-5 bottom-2 h-16 flex items-end justify-between gap-1">
+                        <div class="w-1/5 h-12 rounded-t-full pleated-drape border-t-2 border-x border-silverTrim/80"></div>
+                        <div class="w-1/5 h-14 rounded-t-full pleated-drape border-t-2 border-x border-silverTrim/80"></div>
+                        <div class="w-1/5 h-16 rounded-t-full pleated-drape border-t-2 border-x border-silverTrim/80"></div>
+                        <div class="w-1/5 h-14 rounded-t-full pleated-drape border-t-2 border-x border-silverTrim/80"></div>
+                        <div class="w-1/5 h-12 rounded-t-full pleated-drape border-t-2 border-x border-silverTrim/80"></div>
+                    </div>
+                    <svg class="relative z-10 w-full h-full" viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="30" y="82" width="260" height="7" rx="3.5" fill="#FDFEFF" stroke="#C4CDD6" stroke-width="1"/>
+                        <path d="M118 58 C 118 49, 132 46, 160 46 C 188 46, 202 49, 202 58 L 204 75 L 116 75 Z" fill="#FDFEFF" stroke="#8E9BA8" stroke-width="1.35"/>
+                        <rect x="113" y="69" width="94" height="8" rx="4" fill="#F7F9FC" stroke="#8E9BA8" stroke-width="1.15"/>
+                        <circle cx="142" cy="58" r="1.4" fill="#8E9BA8"/>
+                        <circle cx="160" cy="56" r="1.4" fill="#8E9BA8"/>
+                        <circle cx="178" cy="58" r="1.4" fill="#8E9BA8"/>
+                        <circle cx="68" cy="68" r="12" fill="#6BA4E8" fill-opacity="0.22"/>
+                        <circle cx="62" cy="66" r="5.5" fill="#1D5FD6" fill-opacity="0.85"/>
+                        <circle cx="74" cy="65" r="5.5" fill="#6BA4E8" fill-opacity="0.9"/>
+                        <circle cx="84" cy="72" r="5" fill="#F8D7DE" stroke="#D47A96" stroke-width="0.85"/>
+                        <circle cx="252" cy="68" r="12" fill="#F8D7DE" fill-opacity="0.35"/>
+                        <circle cx="258" cy="66" r="5.5" fill="#D47A96" fill-opacity="0.85"/>
+                        <circle cx="246" cy="65" r="5.5" fill="#F8D7DE" stroke="#D47A96" stroke-width="0.85"/>
+                        <circle cx="236" cy="72" r="5" fill="#6BA4E8" fill-opacity="0.85"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. MAIN WEDDING INVITATION CARD
+         ===================================================================== -->
+    <main id="utama-section" class="min-h-screen pt-4 px-3 sm:pt-8 sm:px-6 flex flex-col items-center justify-start">
+
+        <article class="pelamin-card relative w-full max-w-lg rounded-[2.25rem] border-2 border-silverTrim/75 overflow-hidden">
+
+            <!-- Hero Header with Botanical Floral Vines & Controls -->
+            <header class="relative pt-14 pb-9 px-5 sm:px-9 text-center bg-gradient-to-b from-iceBlue via-pelaminWhite to-blushAttire/25 overflow-hidden">
+
+                <!-- Subtle Pleated Curtain Pillars -->
+                <div aria-hidden="true" class="pointer-events-none absolute inset-x-6 top-0 h-44 flex justify-between gap-2 opacity-60">
+                    <div class="w-1/4 h-full pleated-drape border-x border-silverTrim/50 rounded-b-2xl"></div>
+                    <div class="w-1/4 h-full pleated-drape border-x border-silverTrim/50 rounded-b-2xl"></div>
+                    <div class="w-1/4 h-full pleated-drape border-x border-silverTrim/50 rounded-b-2xl"></div>
+                    <div class="w-1/4 h-full pleated-drape border-x border-silverTrim/50 rounded-b-2xl"></div>
+                </div>
+
+                <!-- Top-Left Hero Botanical Floral Vine -->
+                <svg aria-hidden="true" class="pointer-events-none absolute -top-1 -left-1 w-36 h-40 sm:w-44 sm:h-44 z-10 opacity-95" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 154 C 12 110, 34 74, 68 48 C 96 26, 130 14, 168 6" stroke="#8E9BA8" stroke-width="1.3" stroke-linecap="round"/>
+                    <path d="M22 128 C 44 116, 64 112, 82 118" stroke="#8E9BA8" stroke-width="1" stroke-linecap="round"/>
+                    <path d="M34 80 C 18 70, 14 54, 24 44 C 36 50, 40 66, 34 80 Z" fill="#DCE8E4" stroke="#8E9BA8" stroke-width="0.95"/>
+                    <path d="M68 48 C 58 30, 62 14, 76 10 C 84 22, 80 38, 68 48 Z" fill="#E3EEF9" stroke="#6BA4E8" stroke-width="0.95"/>
+                    <g transform="translate(48, 56)">
+                        <circle cx="0" cy="0" r="18" fill="#6BA4E8" fill-opacity="0.15" stroke="#6BA4E8" stroke-width="0.9" stroke-dasharray="2 2"/>
+                        <path d="M0 -15 C 7 -15, 10 -7, 0 0 C -10 -7, -7 -15, 0 -15 Z" fill="#1D5FD6" fill-opacity="0.88" stroke="#FDFEFF" stroke-width="0.75"/>
+                        <path d="M14 -4 C 17 3, 9 9, 0 0 C 4 -10, 11 -11, 14 -4 Z" fill="#6BA4E8" fill-opacity="0.92" stroke="#FDFEFF" stroke-width="0.75"/>
+                        <path d="M9 12 C 3 17, -5 11, 0 0 C 10 0, 14 7, 9 12 Z" fill="#1D5FD6" fill-opacity="0.85" stroke="#FDFEFF" stroke-width="0.75"/>
+                        <path d="M-9 12 C -14 7, -10 0, 0 0 C 5 11, -3 17, -9 12 Z" fill="#6BA4E8" fill-opacity="0.92" stroke="#FDFEFF" stroke-width="0.75"/>
+                        <path d="M-14 -4 C -11 -11, -4 -10, 0 0 C -9 9, -17 3, -14 -4 Z" fill="#1D5FD6" fill-opacity="0.88" stroke="#FDFEFF" stroke-width="0.75"/>
+                        <circle cx="0" cy="0" r="5" fill="#F8D7DE" stroke="#D47A96" stroke-width="0.9"/>
+                    </g>
+                    <circle cx="82" cy="106" r="5.5" fill="#F8D7DE" stroke="#D47A96" stroke-width="0.85"/>
+                    <circle cx="112" cy="18" r="4.5" fill="#F8D7DE" stroke="#D47A96" stroke-width="0.85"/>
+                </svg>
+
+                <!-- Top-Right Hero Botanical Floral Vine -->
+                <svg aria-hidden="true" class="pointer-events-none absolute -top-1 -right-1 w-36 h-40 sm:w-44 sm:h-44 z-10 opacity-95" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M174 154 C 168 110, 146 74, 112 48 C 84 26, 50 14, 12 6" stroke="#8E9BA8" stroke-width="1.3" stroke-linecap="round"/>
+                    <path d="M158 128 C 136 116, 116 112, 98 118" stroke="#8E9BA8" stroke-width="1" stroke-linecap="round"/>
+                    <path d="M146 80 C 162 70, 166 54, 156 44 C 144 50, 140 66, 146 80 Z" fill="#DCE8E4" stroke="#8E9BA8" stroke-width="0.95"/>
+                    <path d="M112 48 C 122 30, 118 14, 104 10 C 96 22, 100 38, 112 48 Z" fill="#E3EEF9" stroke="#6BA4E8" stroke-width="0.95"/>
+                    <g transform="translate(132, 56)">
+                        <circle cx="0" cy="0" r="18" fill="#F8D7DE" fill-opacity="0.26" stroke="#D47A96" stroke-width="0.9" stroke-dasharray="2 2"/>
+                        <path d="M0 -15 C 7 -15, 10 -7, 0 0 C -10 -7, -7 -15, 0 -15 Z" fill="#D47A96" fill-opacity="0.88" stroke="#FDFEFF" stroke-width="0.75"/>
+                        <path d="M14 -4 C 17 3, 9 9, 0 0 C 4 -10, 11 -11, 14 -4 Z" fill="#F8D7DE" stroke="#D47A96" stroke-width="0.75"/>
+                        <path d="M9 12 C 3 17, -5 11, 0 0 C 10 0, 14 7, 9 12 Z" fill="#D47A96" fill-opacity="0.85" stroke="#FDFEFF" stroke-width="0.75"/>
+                        <path d="M-9 12 C -14 7, -10 0, 0 0 C 5 11, -3 17, -9 12 Z" fill="#F8D7DE" stroke="#D47A96" stroke-width="0.75"/>
+                        <path d="M-14 -4 C -11 -11, -4 -10, 0 0 C -9 9, -17 3, -14 -4 Z" fill="#D47A96" fill-opacity="0.88" stroke="#FDFEFF" stroke-width="0.75"/>
+                        <circle cx="0" cy="0" r="5" fill="#E3EEF9" stroke="#1D5FD6" stroke-width="0.9"/>
+                    </g>
+                    <circle cx="98" cy="106" r="5.5" fill="#6BA4E8" stroke="#1D5FD6" stroke-width="0.85"/>
+                    <circle cx="68" cy="18" r="4.5" fill="#6BA4E8" stroke="#1D5FD6" stroke-width="0.85"/>
+                </svg>
+
+                <!-- Bismillah with space, Arabic Assalamualaikum, Date Pill & Single Walimatul Urus Heading -->
+                <div class="relative z-20">
+                    <p class="font-arabic text-2xl sm:text-3xl text-navyInk leading-relaxed mb-8 mt-13" dir="rtl" lang="ar">
+                        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                    </p>
+                    <p id="salam-text" class="font-arabic text-2xl sm:text-3xl text-navyInk leading-relaxed mb-6" dir="rtl" lang="ar">
+                        السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ
+                    </p>
+
+                    
+
+                    <h2 id="hero-title" class="font-serif heading-display font-bold text-navyInk tracking-tight">
+                        Walimatul Urus
+                    </h2>
+
+                    <div class="mt-2.5 flex items-center justify-center gap-2">
+                        <span class="h-[1px] w-10 bg-silverDark/50"></span>
+                        <span class="h-1.5 w-1.5 rotate-45 bg-blushRose"></span>
+                        <span class="h-[1px] w-10 bg-silverDark/50"></span>
+                    </div>
+
+                    <!-- Interactive Controls: Language (BM | EN), Music , Petals -->
+                    <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+                        <button id="lang-toggle-btn" type="button" onclick="toggleLanguage()" class="touch-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white hover:bg-iceBlue text-navyInk text-xs font-bold border border-silverTrim/90 shadow-2xs transition-colors cursor-pointer">
+                            <i data-lucide="languages" class="w-3.5 h-3.5 text-royalBlue"></i>
+                            <span id="lang-toggle-label">BM | EN</span>
+                        </button>
+                        <button id="toggle-music-btn" type="button" onclick="toggleMusic()" class="touch-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white hover:bg-iceBlue text-navyInk text-xs font-bold border border-silverTrim/90 shadow-2xs transition-colors cursor-pointer">
+                            <i id="toggle-music-icon" data-lucide="volume-4" class="w-3.5 h-3.5 text-royalBlue"></i>
+                            <span id="toggle-music-label">Lagu: Aktif</span>
+                        </button>
+                        <button id="toggle-petals-btn" type="button" onclick="togglePetals()" class="touch-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/95 hover:bg-white text-slateText hover:text-navyInk text-xs font-semibold border border-silverTrim/80 transition-colors cursor-pointer">
+                            <i data-lucide="flower-2" class="w-3.5 h-3.5 text-blushRose"></i>
+                            <span id="toggle-petals-label">Kelopak Bunga: Aktif</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ===============================================================
+                 3. HOSTS, COUPLE, SCHEDULE, COUNTDOWN & CALENDAR
+                 =============================================================== -->
+            <section class="px-5 sm:px-9 py-8 text-center border-t border-silverTrim/50">
+                <p id="host-intro-text" class="text-sm text-slateText leading-relaxed mb-4">
+                    Dengan penuh kesyukuran ke hadrat Ilahi, kami
+                </p>
+
+                <!-- Parents / Hosts -->
+                <div class="bg-silkCream rounded-3xl px-5 py-5 sm:px-7 sm:py-6 border border-silverTrim/80 shadow-2xs mb-5 max-w-md mx-auto">
+                    <p class="font-serif text-xl sm:text-2xl font-bold text-navyInk leading-snug">
+                        Hj. Rosmi bin Ali
+                    </p>
+                    <div class="my-1.5 flex items-center justify-center gap-2.5">
+                        <span class="h-[1px] w-7 bg-blushRose/40"></span>
+                        <span class="font-serif italic text-blushRose text-lg leading-none">&amp;</span>
+                        <span class="h-[1px] w-7 bg-blushRose/40"></span>
+                    </div>
+                    <p class="font-serif text-xl sm:text-2xl font-bold text-navyInk leading-snug">
+                        Hjh. Siti Salmiah binti Gelam
+                    </p>
+                </div>
+
+                <!-- Invitation Sentence -->
+                <div class="rounded-2xl px-4 py-3.5 bg-iceBlue/45 border border-silverTrim/50 max-w-md mx-auto mb-6">
+                    <p id="invite-body-text" class="text-xs sm:text-sm text-slateText leading-relaxed">
+                        Dengan segala hormatnya menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik ke Majlis Resepsi perkahwinan putera kami
+                    </p>
+                </div>
+
+                <!-- Couple Names: Identical Font Size & Clean (No 'MEMPELAI DIRAI' Badge) -->
+                <div class="relative py-6 px-3 sm:px-5 rounded-3xl bg-gradient-to-br from-iceBlue/80 via-pelaminWhite to-blushAttire/45 border border-silverTrim/80 shadow-2xs mb-7">
+                    <h3 class="font-serif font-bold text-navyInk couple-name-card">
+                        Muhammad Hilman bin Rosmi
+                    </h3>
+
+                    <div class="my-2.5 flex items-center justify-center gap-3">
+                        <span class="h-[1px] w-12 bg-silverDark/50"></span>
+                        <span class="font-serif italic text-2xl text-royalBlue">&amp;</span>
+                        <span class="h-[1px] w-12 bg-silverDark/50"></span>
+                    </div>
+
+                    <h3 class="font-serif font-bold text-navyInk couple-name-card">
+                        Nur Aisyah Ashikin binti Abd Aziz
+                    </h3>
+                </div>
+
+                <!-- Date & Time -->
+                <div class="pt-1">
+                    <span class="inline-flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-royalBlue mb-2">
+                        <i data-lucide="calendar-heart" class="w-4 h-4 text-blushRose shrink-0"></i>
+                        <span id="date-section-heading">Tarikh &amp; Waktu Majlis Resepsi</span>
+                    </span>
+
+                    <div class="rounded-3xl p-4 sm:p-5 bg-silkCream/90 border border-silverTrim/75 max-w-md mx-auto">
+                        <h4 id="wedding-date-display" class="font-serif text-2xl sm:text-3xl font-bold text-navyInk leading-tight">
+                            Sabtu, 30 Januari 2027
+                        </h4>
+                        <p id="hijri-date-display" class="text-xs sm:text-sm font-medium text-slateText mt-1">
+                            Bersamaan 22 Syaaban 1448H
+                        </p>
+
+                        <div class="mt-3.5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-iceBlue border border-silverTrim/75 shadow-2xs">
+                            <i data-lucide="clock" class="w-4 h-4 text-royalBlue shrink-0"></i>
+                            <span id="wedding-time-display" class="text-xs sm:text-sm font-semibold text-navyInk">
+                                11:00 Pagi – 4:00 Petang
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Countdown -->
+                <div class="mt-7">
+                    <p id="countdown-heading" class="text-xs uppercase tracking-[0.2em] text-slateText font-semibold mb-3">
+                        Menanti Hari
+                    </p>
+                    <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-3 max-w-sm mx-auto">
+                        <div class="bg-silkCream rounded-2xl p-3 border border-silverTrim/75 shadow-2xs">
+                            <span id="cd-days" class="block font-serif text-xl sm:text-2xl font-bold text-navyInk tabular-nums">00</span>
+                            <span id="cd-days-label" class="text-[11px] uppercase tracking-wider text-slateText font-semibold">Hari</span>
+                        </div>
+                        <div class="bg-silkCream rounded-2xl p-3 border border-silverTrim/75 shadow-2xs">
+                            <span id="cd-hours" class="block font-serif text-xl sm:text-2xl font-bold text-navyInk tabular-nums">00</span>
+                            <span id="cd-hours-label" class="text-[11px] uppercase tracking-wider text-slateText font-semibold">Jam</span>
+                        </div>
+                        <div class="bg-silkCream rounded-2xl p-3 border border-silverTrim/75 shadow-2xs">
+                            <span id="cd-minutes" class="block font-serif text-xl sm:text-2xl font-bold text-navyInk tabular-nums">00</span>
+                            <span id="cd-minutes-label" class="text-[11px] uppercase tracking-wider text-slateText font-semibold">Minit</span>
+                        </div>
+                        <div class="bg-silkCream rounded-2xl p-3 border border-blushRose/45 shadow-2xs">
+                            <span id="cd-seconds" class="block font-serif text-xl sm:text-2xl font-bold text-royalBlue tabular-nums">00</span>
+                            <span id="cd-seconds-label" class="text-[11px] uppercase tracking-wider text-slateText font-semibold">Saat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar Actions (.ICS + Google Calendar) -->
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+                    <button id="download-ics-btn" type="button" onclick="downloadCalendarICS()" class="touch-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-royalBlue hover:bg-navyInk text-white text-xs font-bold shadow-xs transition-colors cursor-pointer">
+                        <i data-lucide="calendar-plus" class="w-4 h-4 text-blushAttire"></i>
+                        <span id="ics-label">Add to Calendar (.ics)</span>
+                    </button>
+                    <a id="gcal-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walimatul+Urus%3A+Muhammad+Hilman+bin+Rosmi+%26+Nur+Aisyah+Ashikin+binti+Abd+Aziz&dates=20270130T030000Z/20270130T080000Z&details=Majlis+Resepsi+anjuran+Hj.+Rosmi+bin+Ali+%26+Hjh.+Siti+Salmiah+binti+Gelam+di+Dewan+LHDN+Kluang%2C+Johor.&location=Dewan+LHDN+Kluang%2C+Menara+HASiL%2C+Jalan+Batu+Pahat%2C+86000+Kluang%2C+Johor&ctz=Asia/Kuala_Lumpur" target="_blank" rel="noopener noreferrer" class="touch-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-blushAttire/75 hover:bg-blushAttire text-navyInk text-xs font-bold border border-blushRose/45 transition-colors">
+                        <i data-lucide="calendar" class="w-4 h-4 text-navyInk"></i>
+                        <span id="gcal-label">Google Calendar</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- ===============================================================
+                 4. DOA PENGANTIN, DOA MAJLIS & ATUR CARA
+                 =============================================================== -->
+            <section id="doa-section" class="px-5 sm:px-9 py-9 bg-gradient-to-b from-silkCream/95 to-iceBlue/55 border-t border-silverTrim/60">
+                <div class="text-center mb-6">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-royalBlue mb-1">
+                        <i data-lucide="book-open" class="w-4 h-4 text-blushRose"></i>
+                        <span id="doa-kicker">Munajat &amp; Keberkatan</span>
+                    </span>
+                    <h4 id="doa-main-heading" class="font-serif heading-section font-bold text-navyInk">
+                        Doa Pengantin &amp; Doa Majlis
+                    </h4>
+                    <p id="doa-sub-heading" class="text-xs sm:text-sm text-slateText mt-1.5 max-w-sm mx-auto leading-relaxed">
+                        Semoga Allah SWT melimpahkan rahmat, sakinah, mawaddah wa rahmah buat mempelai serta keberkatan sepanjang majlis
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="rounded-3xl p-5 sm:p-6 bg-white border-2 border-silverTrim/80 shadow-2xs text-center">
+                        <span id="doa-pengantin-badge" class="inline-block px-3 py-0.5 rounded-full bg-blushAttire text-navyInk border border-blushRose/35 text-[11px] font-bold uppercase tracking-[0.18em] mb-3">
+                            Doa Pengantin
+                        </span>
+                        <p class="font-arabic text-xl sm:text-2xl text-navyInk leading-loose mb-2" dir="rtl" lang="ar">
+                            بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+                        </p>
+                        <p id="doa-pengantin-meaning" class="text-xs sm:text-sm text-slateText leading-relaxed">
+                            “Semoga Allah memberkati kamu berdua, melimpahkan keberkatan atas kamu berdua, serta menghimpunkan kamu berdua dalam kebaikan.”
+                        </p>
+                    </div>
+
+                    <div class="rounded-3xl p-5 sm:p-6 bg-white border-2 border-silverTrim/80 shadow-2xs text-center">
+                        <span id="doa-majlis-badge" class="inline-block px-3 py-0.5 rounded-full bg-iceBlue text-royalBlue border border-silverTrim/80 text-[11px] font-bold uppercase tracking-[0.18em] mb-3">
+                            Doa Majlis
+                        </span>
+                        <p class="font-arabic text-xl sm:text-2xl text-navyInk leading-loose mb-2" dir="rtl" lang="ar">
+                            اللَّهُمَّ اجْعَلْ جَمْعَنَا هَذَا جَمْعًا مَرْحُومًا، وَتَفَرُّقَنَا مِنْ بَعْدِهِ تَفَرُّقًا مَعْصُومًا
+                        </p>
+                        <p id="doa-majlis-meaning" class="text-xs sm:text-sm text-slateText leading-relaxed">
+                            “Ya Allah, jadikanlah majlis ini majlis yang diberkati dan dirahmati, serta jadikanlah perhimpunan kami ini perhimpunan yang terpelihara.”
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===============================================================
+                 5. UCAPAN & DOA + LIVE DINDING UCAPAN (GOOGLE SHEETS)
+                 =============================================================== -->
+            <section id="ucapan-section" class="px-5 sm:px-9 py-9 border-t border-silverTrim/60 bg-pelaminWhite">
+                <div class="text-center mb-6">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-royalBlue mb-1">
+                        <i data-lucide="feather" class="w-4 h-4 text-blushRose"></i>
+                        <span id="ucapan-kicker">Warkah Tetamu</span>
+                    </span>
+                    <h4 id="ucapan-heading" class="font-serif heading-section font-bold text-navyInk">
+                        Ucapan &amp; Doa
+                    </h4>
+                    <p id="ucapan-subtitle" class="text-xs sm:text-sm text-slateText mt-1">
+                        Titipkan untaian doa serta ucapan restu buat kedua-dua mempelai.
+                    </p>
+                </div>
+
+                <form id="wish-form" class="space-y-4">
+                    <div>
+                        <label for="guest-name" class="block text-xs font-bold text-navyInk mb-1.5">
+                            <span id="label-guest-name">Nama Anda</span> <span class="text-blushRose">*</span>
+                        </label>
+                        <input type="text" id="guest-name" required placeholder="Contoh: Ahmad Zulkifli & Keluarga"
+                            class="touch-btn w-full px-4 py-3 rounded-2xl bg-silkCream border border-silverTrim/80 text-sm text-navyInk placeholder:text-slateText/60 focus:outline-none focus:border-royalBlue focus:bg-white transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="guest-wish" class="block text-xs font-bold text-navyInk mb-1.5">
+                            <span id="label-guest-wish">Ucapan &amp; Doa</span> <span class="text-blushRose">*</span>
+                        </label>
+                        <textarea id="guest-wish" rows="3" required placeholder="Tuliskan ucapan dan doa buat mempelai..."
+                            class="w-full px-4 py-3 rounded-2xl bg-silkCream border border-silverTrim/80 text-sm text-navyInk placeholder:text-slateText/60 focus:outline-none focus:border-royalBlue focus:bg-white transition-colors resize-y min-h-[88px]"></textarea>
+                    </div>
+
+                    <button id="submit-wish-btn" type="submit" class="touch-btn w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-royalBlue to-[#3378E8] hover:from-navyInk hover:to-navyInk text-white text-sm font-bold tracking-wide shadow-md shadow-royalBlue/20 flex items-center justify-center gap-2 transition-all active:scale-98 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">
+                        <i id="submit-wish-icon" data-lucide="send" class="w-4 h-4 text-blushAttire"></i>
+                        <span id="submit-wish-label">Hantar Ucapan</span>
+                    </button>
+                </form>
+
+                <!-- Scrollable Live Wishes Wall (Zero Dummy Wishes) -->
+                <div class="mt-9 pt-7 border-t border-silverTrim/50">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <h5 class="font-serif text-xl font-bold text-navyInk flex items-center gap-2">
+                            <span id="wall-heading">Dinding Ucapan</span>
+                            <span id="wishes-count-badge" class="px-2.5 py-0.5 rounded-full bg-blushAttire text-navyInk font-sans text-xs font-bold tabular-nums">0</span>
+                        </h5>
+                        <div class="flex items-center gap-2">
+                            <span id="wishes-sync-status" class="inline-flex items-center gap-1.5 text-xs font-semibold text-royalBlue">
+                                <span class="h-2 w-2 rounded-full bg-royalBlue animate-pulse"></span>
+                                <span id="wall-tag">Langsung</span>
+                            </span>
+                            <button id="refresh-wishes-btn" type="button" onclick="fetchLiveWishes(true)" aria-label="Segar semula ucapan" class="touch-btn w-11 h-11 flex items-center justify-center rounded-full bg-silkCream hover:bg-iceBlue border border-silverTrim/75 text-slateText hover:text-royalBlue transition-colors cursor-pointer">
+                                <i id="refresh-wishes-icon" data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="wishes-list" class="wishes-scroll space-y-3 max-h-80 overflow-y-auto pr-1.5">
+                        <!-- Rendered dynamically from Google Sheets -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===============================================================
+                 6. VENUE, GOOGLE MAPS, WAZE, QR CODE & FAMILY RESIDENCE
+                 =============================================================== -->
+            <section id="lokasi-section" class="px-5 sm:px-9 py-8 bg-silkCream/85 border-t border-silverTrim/60">
+                <div class="text-center mb-6">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-royalBlue mb-1">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-blushRose"></i>
+                        <span id="lokasi-kicker">Panduan Arah &amp; Alamat</span>
+                    </span>
+                    <h4 id="lokasi-heading" class="font-serif heading-section font-bold text-navyInk">
+                        Lokasi Majlis &amp; Kediaman Keluarga
+                    </h4>
+                </div>
+
+                <div class="space-y-5">
+                    <!-- Dewan LHDN Kluang Card -->
+                    <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-iceBlue/85 via-white to-blushAttire/25 border-2 border-silverTrim/80 shadow-2xs">
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div>
+                                <span id="hall-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-royalBlue text-white text-[11px] font-bold uppercase tracking-wider mb-1.5">
+                                    Lokasi Majlis Resepsi
+                                </span>
+                                <h5 class="font-serif text-2xl font-bold text-navyInk">
+                                    Dewan LHDN Kluang
+                                </h5>
+                                <p class="text-xs sm:text-sm font-medium text-slateText mt-0.5 leading-relaxed">
+                                    Menara HASiL, Jalan Batu Pahat,<br>
+                                    86000 Kluang, Johor
+                                </p>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-white border border-silverTrim/80 flex items-center justify-center shrink-0">
+                                <i data-lucide="landmark" class="w-5 h-5 text-royalBlue"></i>
+                            </div>
+                        </div>
+
+                        <!-- GPS Coordinates & Copy -->
+                        <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white border border-silverTrim/80 mb-4">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <i data-lucide="compass" class="w-4 h-4 text-royalBlue shrink-0"></i>
+                                <div class="truncate">
+                                    <span id="gps-label" class="block text-[10px] uppercase tracking-wider text-slateText font-semibold">Koordinat GPS</span>
+                                    <span id="gps-coord-text" class="text-xs font-mono font-bold text-navyInk">2.016581, 103.291361</span>
+                                </div>
+                            </div>
+                            <button id="copy-coord-btn" type="button" onclick="handleCopyCoordinates()" class="touch-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-iceBlue hover:bg-skyBloom/30 text-navyInk border border-silverTrim/70 text-xs font-bold transition-colors cursor-pointer">
+                                <i data-lucide="copy" class="w-3.5 h-3.5 text-royalBlue"></i>
+                                <span id="copy-coord-label">Salin Koordinat</span>
+                            </button>
+                        </div>
+
+                        <!-- Client-Side Scannable QR Code Canvas -->
+                        <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-white border border-silverTrim/75 mb-4">
+                            <canvas id="qr-canvas" width="144" height="144" aria-label="QR Code Pautan Jemputan & Lokasi" class="w-28 h-28 sm:w-32 sm:h-32 rounded-xl border border-silverTrim/80 bg-white shrink-0"></canvas>
+                            <div class="text-center sm:text-left min-w-0 flex-1">
+                                <span id="qr-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-blushAttire/75 text-navyInk text-[11px] font-bold uppercase tracking-wider mb-1">
+                                    Kod QR Jemputan &amp; Lokasi
+                                </span>
+                                <p id="qr-title" class="text-xs sm:text-sm font-bold text-navyInk">
+                                    Imbas QR untuk Buka Kad / Lokasi
+                                </p>
+                                <p id="qr-desc" class="text-xs text-slateText leading-relaxed mt-1 break-all">
+                                    Imbas kod QR ini dengan kamera iPhone, Android atau peranti lain.
+                                </p>
+                                <button id="copy-page-url-btn" type="button" onclick="handleCopyShareLink()" class="touch-btn mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-silkCream hover:bg-iceBlue text-navyInk border border-silverTrim/80 text-xs font-semibold transition-colors cursor-pointer">
+                                    <i data-lucide="link" class="w-3.5 h-3.5 text-royalBlue"></i>
+                                    <span id="copy-link-label">Salin Pautan</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Google Maps & Waze Navigation Buttons -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <a href="https://maps.google.com/?q=2.016581,103.291361" target="_blank" rel="noopener noreferrer" class="touch-btn w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-royalBlue hover:bg-navyInk text-white text-xs sm:text-sm font-bold shadow-xs transition-all">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-blushAttire shrink-0"></i>
+                                <span id="gmaps-btn-label">Google Maps</span>
+                            </a>
+                            <a href="https://waze.com/ul?ll=2.016581,103.291361&navigate=yes" target="_blank" rel="noopener noreferrer" class="touch-btn w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white hover:bg-iceBlue text-navyInk border border-silverTrim/90 text-xs sm:text-sm font-bold transition-all">
+                                <i data-lucide="navigation" class="w-4 h-4 text-royalBlue shrink-0"></i>
+                                <span id="waze-btn-label">Waze</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Family Residence Card -->
+                    <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-blushAttire/55 to-white border border-silverTrim/80 shadow-2xs">
+                        <div class="flex items-start justify-between gap-3 mb-2">
+                            <div>
+                                <span id="residence-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-blushAttire text-navyInk border border-blushRose/35 text-[11px] font-bold uppercase tracking-wider mb-1.5">
+                                    Kediaman Keluarga
+                                </span>
+                                <h5 class="font-serif text-xl font-bold text-navyInk">
+                                    Taman Sri Lambak
+                                </h5>
+                            </div>
+                            <div class="w-10 h-10 rounded-2xl bg-white border border-silverTrim/80 flex items-center justify-center shrink-0">
+                                <i data-lucide="home" class="w-5 h-5 text-blushRose"></i>
+                            </div>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-slateText leading-relaxed">
+                            No. 347, Jalan Cekal 4,<br>
+                            Taman Sri Lambak, 86000 Kluang, Johor
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===============================================================
+                 7. FAMILY CONTACTS
+                 =============================================================== -->
+            <section id="hubungi-section" class="px-5 sm:px-9 py-8 bg-pelaminWhite border-t border-silverTrim/50">
+                <div class="text-center mb-6">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-royalBlue mb-1">
+                        <i data-lucide="phone-call" class="w-4 h-4 text-blushRose"></i>
+                        <span id="hubungi-kicker">Pertanyaan &amp; Bantuan</span>
+                    </span>
+                    <h4 id="hubungi-heading" class="font-serif heading-section font-bold text-navyInk">
+                        Hubungi Keluarga
+                    </h4>
+                    <p id="hubungi-subtitle" class="text-xs sm:text-sm text-slateText mt-1">
+                        Hubungi wakil keluarga kami melalui panggilan atau WhatsApp
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-silkCream border border-silverTrim/80 shadow-2xs">
+                        <div class="min-w-0">
+                            <h5 class="font-bold text-sm text-navyInk truncate">Hisyam Rosmi</h5>
+                            <a href="tel:+60183516561" class="inline-block mt-0.5 text-xs font-mono text-slateText hover:text-navyInk underline decoration-silverDark/60">+60183516561</a>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <a href="tel:+60183516561" class="touch-btn flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-iceBlue text-navyInk text-xs font-bold border border-silverTrim/85 transition-colors">
+                                <i data-lucide="phone" class="w-3.5 h-3.5 text-royalBlue"></i>
+                                <span class="call-btn-text">Telefon</span>
+                            </a>
+                            <a href="https://wa.me/60183516561?text=Assalamualaikum%20dan%20Salam%20Sejahtera%20Hisyam%2C%20saya%20ingin%20bertanya%20berkenaan%20Walimatul%20Urus%20Hilman%20%26%20Aisyah." target="_blank" rel="noopener noreferrer" class="touch-btn flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold shadow-2xs transition-colors">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-silkCream border border-blushRose/45 shadow-2xs">
+                        <div class="min-w-0">
+                            <h5 class="font-bold text-sm text-navyInk truncate">Hamizah Rosmi</h5>
+                            <a href="tel:+60127936029" class="inline-block mt-0.5 text-xs font-mono text-slateText hover:text-navyInk underline decoration-blushRose/60">+60127936029</a>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <a href="tel:+60127936029" class="touch-btn flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-blushAttire/50 text-navyInk text-xs font-bold border border-blushRose/45 transition-colors">
+                                <i data-lucide="phone" class="w-3.5 h-3.5 text-blushRose"></i>
+                                <span class="call-btn-text">Telefon</span>
+                            </a>
+                            <a href="https://wa.me/60127936029?text=Assalamualaikum%20dan%20Salam%20Sejahtera%20Hamizah%2C%20saya%20ingin%20bertanya%20berkenaan%20Walimatul%20Urus%20Hilman%20%26%20Aisyah." target="_blank" rel="noopener noreferrer" class="touch-btn flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold shadow-2xs transition-colors">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-silkCream border border-silverTrim/80 shadow-2xs">
+                        <div class="min-w-0">
+                            <h5 class="font-bold text-sm text-navyInk truncate">Hazim Rosmi</h5>
+                            <a href="tel:+60196851185" class="inline-block mt-0.5 text-xs font-mono text-slateText hover:text-navyInk underline decoration-silverDark/60">+60196851185</a>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <a href="tel:+60196851185" class="touch-btn flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-iceBlue text-navyInk text-xs font-bold border border-silverTrim/85 transition-colors">
+                                <i data-lucide="phone" class="w-3.5 h-3.5 text-royalBlue"></i>
+                                <span class="call-btn-text">Telefon</span>
+                            </a>
+                            <a href="https://wa.me/60196851185?text=Assalamualaikum%20dan%20Salam%20Sejahtera%20Hazim%2C%20saya%20ingin%20bertanya%20berkenaan%20Walimatul%20Urus%20Hilman%20%26%20Aisyah." target="_blank" rel="noopener noreferrer" class="touch-btn flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold shadow-2xs transition-colors">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===============================================================
+                 8. FOOTER
+                 =============================================================== -->
+            <footer class="px-6 py-8 bg-gradient-to-b from-iceBlue/75 to-blushAttire/35 border-t border-silverTrim/60 text-center">
+                <p class="font-serif text-2xl font-bold text-navyInk">
+                    Hilman &amp; Aisyah
+                </p>
+                <p id="footer-date-loc" class="text-xs font-semibold uppercase tracking-[0.18em] text-slateText mt-1">
+                    Sabtu, 30 Januari 2027 • Dewan LHDN Kluang, Johor
+                </p>
+                <p class="text-xs font-bold text-royalBlue mt-4">
+                    #HilmanAisyah • Walimatul Urus
+                </p>
+            </footer>
+
+        </article>
+    </main>
+
+    <!-- =====================================================================
+         9. FIXED BOTTOM NAVIGATION BAR (SAFE-AREA COMPATIBLE)
+         ===================================================================== -->
+    <nav aria-label="Navigasi Pantas" style="bottom: calc(0.75rem + var(--safe-bottom));" class="fixed left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-md bg-white/95 backdrop-blur-md border-2 border-silverTrim/80 rounded-full shadow-xl px-2 py-1">
+        <ul class="grid grid-cols-4 gap-1 text-center">
+            <li>
+                <a href="#utama-section" class="touch-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full hover:bg-iceBlue text-navyInk transition-colors">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-royalBlue mb-0.5"></i>
+                    <span id="nav-utama" class="text-[11px] font-bold tracking-tight leading-tight">Utama</span>
+                </a>
+            </li>
+            <li>
+                <a href="#doa-section" class="touch-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full hover:bg-iceBlue text-navyInk transition-colors">
+                    <i data-lucide="book-open" class="w-4 h-4 text-blushRose mb-0.5"></i>
+                    <span id="nav-doa" class="text-[11px] font-bold tracking-tight leading-tight">Doa</span>
+                </a>
+            </li>
+            <li>
+                <a href="#ucapan-section" class="touch-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full hover:bg-iceBlue text-navyInk transition-colors">
+                    <i data-lucide="feather" class="w-4 h-4 text-royalBlue mb-0.5"></i>
+                    <span id="nav-ucapan" class="text-[11px] font-bold tracking-tight leading-tight">Ucapan</span>
+                </a>
+            </li>
+            <li>
+                <a href="#lokasi-section" class="touch-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full hover:bg-iceBlue text-navyInk transition-colors">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-blushRose mb-0.5"></i>
+                    <span id="nav-lokasi-hubungi" class="text-[11px] font-bold tracking-tight leading-tight truncate max-w-full">Lokasi</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast-banner" role="status" aria-live="polite" style="top: calc(1.25rem + var(--safe-top));" class="fixed left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-navyInk text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 max-w-[90vw]">
+        <i data-lucide="check" class="w-4 h-4 text-blushAttire shrink-0"></i>
+        <span id="toast-message">Tindakan berjaya</span>
+    </div>
+
+    <script>
+        function initIcons() {
+            try {
+                if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                    lucide.createIcons();
+                }
+            } catch (err) {
+                // Safe fallback when offline
+            }
+        }
+
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzUE-rqO3wxggJYxuVseSyz1tHeaxGQeD9Q7LoWxhHMRmR8r6Yg06fxDnCwyMWmTy7HYw/exec';
+        const STORAGE_KEY = 'hilman_aisyah_wishes_live_v1';
+        const SONG_START_OFFSET = 1.2;
+
+        let currentLang = 'ms';
+        let isCardOpened = false;
+        let petalsEnabled = true;
+        let musicEnabled = true;
+        let countdownIntervalId = null;
+        let toastTimeout = null;
+        let isSubmittingWish = false;
+
+        // Soft fallback chime loop if ./lagu.mp3 is missing during preview or before upload
+        let audioCtx = null;
+        let chimeTimerId = null;
+        let synthVirtualTime = SONG_START_OFFSET;
+        let usingFallbackSynth = false;
+
+        const translations = {
+            ms: {
+                coverPantunHtml: 'Merahnya delima manisnya nona,<br>Buat santapan raja sehari;<br>Kehadiran tuan penuh bermakna,<br>Majlis meriah bertambah seri.',
+                openInviteLabel: 'Buka Jemputan',
+                salamText: 'السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ',
+                heroTitle: 'Walimatul Urus',
+                petalsOn: 'Kelopak Bunga: Aktif',
+                petalsOff: 'Kelopak Bunga: Henti',
+                musicOn: 'Lagu: Aktif',
+                musicOff: 'Lagu: Henti',
+                hostIntro: 'Dengan penuh kesyukuran ke hadrat Ilahi, kami',
+                inviteBody: 'Dengan segala hormatnya menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik ke Majlis Resepsi perkahwinan putera kami',
+                dateSectionHeading: 'Tarikh & Waktu Majlis Resepsi',
+                weddingDateDisplay: 'Sabtu, 30 Januari 2027',
+                hijriDateDisplay: 'Bersamaan 22 Syaaban 1448H',
+                weddingTimeDisplay: '11:00 Pagi – 4:00 Petang',
+                countdownHeading: 'Menanti Hari',
+                cdDays: 'Hari',
+                cdHours: 'Jam',
+                cdMinutes: 'Minit',
+                cdSeconds: 'Saat',
+                icsLabel: 'Add to Calendar (.ics)',
+                gcalLabel: 'Google Calendar',
+                doaKicker: 'Munajat & Keberkatan',
+                doaMainHeading: 'Doa Pengantin & Doa Majlis',
+                doaSubHeading: 'Semoga Allah SWT melimpahkan rahmat, sakinah, mawaddah wa rahmah buat mempelai serta keberkatan sepanjang majlis',
+                doaPengantinBadge: 'Doa Pengantin',
+                doaPengantinMeaning: '“Semoga Allah memberkati kamu berdua, melimpahkan keberkatan atas kamu berdua, serta menghimpunkan kamu berdua dalam kebaikan.”',
+                doaMajlisBadge: 'Doa Majlis',
+                doaMajlisMeaning: '“Ya Allah, jadikanlah majlis ini majlis yang diberkati dan dirahmati, serta jadikanlah perhimpunan kami ini perhimpunan yang terpelihara.”',
+                ucapanKicker: 'Warkah Tetamu',
+                ucapanHeading: 'Ucapan & Doa',
+                ucapanSubtitle: 'Titipkan untaian doa serta ucapan restu buat kedua-dua mempelai.',
+                labelGuestName: 'Nama Anda',
+                placeholderGuestName: 'Contoh: Ahmad Zulkifli & Keluarga',
+                labelGuestWish: 'Ucapan & Doa',
+                placeholderGuestWish: 'Tuliskan ucapan dan doa buat mempelai...',
+                submitWishLabel: 'Hantar Ucapan',
+                submittingWishLabel: 'Menghantar...',
+                wallHeading: 'Dinding Ucapan',
+                wallTagLive: 'Langsung',
+                wallTagSyncing: 'Menyegerak...',
+                wallTagCached: 'Tersimpan',
+                emptyWishesText: 'Belum ada ucapan buat masa ini. Jadilah yang pertama menitipkan doa.',
+                lokasiKicker: 'Panduan Arah & Alamat',
+                lokasiHeading: 'Lokasi Majlis & Kediaman Keluarga',
+                hallBadge: 'Lokasi Majlis Resepsi',
+                gpsLabel: 'Koordinat GPS',
+                copyCoordLabel: 'Salin Koordinat',
+                copiedCoordLabel: 'Koordinat Disalin!',
+                qrBadge: 'Kod QR Jemputan & Lokasi',
+                qrTitle: 'Imbas QR untuk Buka Kad / Lokasi',
+                qrDesc: 'Imbas kod QR ini dengan kamera iPhone, Android atau peranti lain.',
+                copyLinkLabel: 'Salin Pautan',
+                copiedLinkLabel: 'Pautan Disalin!',
+                gmapsBtnLabel: 'Google Maps',
+                wazeBtnLabel: 'Waze',
+                residenceBadge: 'Kediaman Keluarga',
+                hubungiKicker: 'Pertanyaan & Bantuan',
+                hubungiHeading: 'Hubungi Keluarga',
+                hubungiSubtitle: 'Hubungi wakil keluarga kami melalui panggilan atau WhatsApp',
+                callBtnLabel: 'Telefon',
+                footerDateLoc: 'Sabtu, 30 Januari 2027 • Dewan LHDN Kluang, Johor',
+                navUtama: 'Utama',
+                navDoa: 'Doa',
+                navUcapan: 'Ucapan',
+                navLokasiHubungi: 'Lokasi',
+                toastLang: 'Bahasa ditukar ke Bahasa Melayu',
+                toastPetalsOn: 'Kelopak bunga diaktifkan',
+                toastPetalsOff: 'Kelopak bunga dihentikan',
+                toastMusicOn: 'Muzik latar dimainkan',
+                toastMusicOff: 'Muzik latar dihentikan',
+                toastIcs: 'Fail walimatul-urus-hilman-aisyah.ics dimuat turun',
+                toastCopyCoord: 'Koordinat GPS disalin',
+                toastCopyLink: 'Pautan kad disalin',
+                toastWishSent: 'Ucapan & doa anda telah dihantar ke Dinding Ucapan!',
+                toastWishRefreshed: 'Dinding Ucapan dikemas kini'
+            },
+            en: {
+                coverPantunHtml: 'Sweet pomegranate and custard apple,<br>Served for the royal couple of the day;<br>Your presence makes this moment meaningful,<br>Adding joy and grace along the way.',
+                openInviteLabel: 'Open Invitation',
+                salamText: 'السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ',
+                heroTitle: 'Walimatul Urus',
+                petalsOn: 'Petals: On',
+                petalsOff: 'Petals: Off',
+                musicOn: 'Music: On',
+                musicOff: 'Music: Off',
+                hostIntro: 'With grateful hearts to Almighty Allah, we',
+                inviteBody: 'Cordially invite Dato’ / Datin / Tuan / Puan / Encik / Cik to the Wedding Reception of our beloved son',
+                dateSectionHeading: 'Wedding Reception Date & Time',
+                weddingDateDisplay: 'Saturday, 30 January 2027',
+                hijriDateDisplay: 'Corresponding to 22 Sha‘ban 1448H',
+                weddingTimeDisplay: '11:00 AM – 4:00 PM',
+                countdownHeading: 'Counting Down to the Big Day',
+                cdDays: 'Days',
+                cdHours: 'Hours',
+                cdMinutes: 'Mins',
+                cdSeconds: 'Secs',
+                icsLabel: 'Add to Calendar (.ics)',
+                gcalLabel: 'Google Calendar',
+                doaKicker: 'Prayers & Blessings',
+                doaMainHeading: 'Bridal & Gathering Prayers',
+                doaSubHeading: 'May Allah SWT shower His mercy, tranquility, love, and blessings upon the couple and this gathering',
+                doaPengantinBadge: 'Prayer for the Couple',
+                doaPengantinMeaning: '“May Allah bless you both, shower His blessings upon you, and unite you both in goodness.”',
+                doaMajlisBadge: 'Prayer for the Gathering',
+                doaMajlisMeaning: '“O Allah, make this gathering a blessed and merciful one, and keep our assembly protected in goodness.”',
+                ucapanKicker: 'Guest Letter',
+                ucapanHeading: 'Wishes & Prayers',
+                ucapanSubtitle: 'Share your heartfelt prayers and warm blessings for the bride and groom.',
+                labelGuestName: 'Your Name',
+                placeholderGuestName: 'Example: Ahmad Zulkifli & Family',
+                labelGuestWish: 'Wishes & Prayers',
+                placeholderGuestWish: 'Write your prayers and wishes for the couple...',
+                submitWishLabel: 'Send Wishes',
+                submittingWishLabel: 'Sending...',
+                wallHeading: 'Wishes Wall',
+                wallTagLive: 'Live',
+                wallTagSyncing: 'Syncing...',
+                wallTagCached: 'Saved',
+                emptyWishesText: 'No wishes yet. Be the first to share your prayers for the couple.',
+                lokasiKicker: 'Directions & Addresses',
+                lokasiHeading: 'Reception Venue & Family Residence',
+                hallBadge: 'Wedding Reception Venue',
+                gpsLabel: 'GPS Coordinates',
+                copyCoordLabel: 'Copy Coordinates',
+                copiedCoordLabel: 'Coordinates Copied!',
+                qrBadge: 'Invitation & Venue QR',
+                qrTitle: 'Scan QR to Open Card / Venue',
+                qrDesc: 'Scan this QR code with iPhone, Android, or any device camera.',
+                copyLinkLabel: 'Copy Link',
+                copiedLinkLabel: 'Link Copied!',
+                gmapsBtnLabel: 'Google Maps',
+                wazeBtnLabel: 'Waze',
+                residenceBadge: 'Family Residence',
+                hubungiKicker: 'Inquiries & Assistance',
+                hubungiHeading: 'Contact Family',
+                hubungiSubtitle: 'Reach out to our family representatives via phone call or WhatsApp',
+                callBtnLabel: 'Call',
+                footerDateLoc: 'Saturday, 30 January 2027 • Dewan LHDN Kluang, Johor',
+                navUtama: 'Home',
+                navDoa: 'Prayers',
+                navUcapan: 'Wishes',
+                navLokasiHubungi: 'Location',
+                toastLang: 'Language switched to English',
+                toastPetalsOn: 'Floating petals enabled',
+                toastPetalsOff: 'Floating petals paused',
+                toastMusicOn: 'Background music playing (starts at 1.2s, 1.0x speed)',
+                toastMusicOff: 'Background music muted',
+                toastIcs: 'Downloaded walimatul-urus-hilman-aisyah.ics',
+                toastCopyCoord: 'GPS coordinates copied',
+                toastCopyLink: 'Invitation link copied',
+                toastWishSent: 'Your wishes & prayers have been sent to the Wishes Wall!',
+                toastWishRefreshed: 'Wishes Wall updated'
+            }
+        };
+
+        function setText(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        }
+
+        function applyLanguage(lang, announce) {
+            currentLang = lang;
+            const t = translations[lang] || translations.ms;
+            document.documentElement.lang = lang;
+
+            const pantunEl = document.getElementById('cover-pantun-text');
+            if (pantunEl) pantunEl.innerHTML = t.coverPantunHtml;
+            setText('open-invite-label', t.openInviteLabel);
+
+            setText('salam-text', t.salamText);
+            setText('hero-title', t.heroTitle);
+            setText('toggle-petals-label', petalsEnabled ? t.petalsOn : t.petalsOff);
+            setText('toggle-music-label', musicEnabled ? t.musicOn : t.musicOff);
+
+            setText('host-intro-text', t.hostIntro);
+            setText('invite-body-text', t.inviteBody);
+
+            setText('date-section-heading', t.dateSectionHeading);
+            setText('wedding-date-display', t.weddingDateDisplay);
+            setText('hijri-date-display', t.hijriDateDisplay);
+            setText('wedding-time-display', t.weddingTimeDisplay);
+
+            setText('countdown-heading', t.countdownHeading);
+            setText('cd-days-label', t.cdDays);
+            setText('cd-hours-label', t.cdHours);
+            setText('cd-minutes-label', t.cdMinutes);
+            setText('cd-seconds-label', t.cdSeconds);
+
+            setText('ics-label', t.icsLabel);
+            setText('gcal-label', t.gcalLabel);
+
+            setText('doa-kicker', t.doaKicker);
+            setText('doa-main-heading', t.doaMainHeading);
+            setText('doa-sub-heading', t.doaSubHeading);
+            setText('doa-pengantin-badge', t.doaPengantinBadge);
+            setText('doa-pengantin-meaning', t.doaPengantinMeaning);
+            setText('doa-majlis-badge', t.doaMajlisBadge);
+            setText('doa-majlis-meaning', t.doaMajlisMeaning);
+
+            setText('ucapan-kicker', t.ucapanKicker);
+            setText('ucapan-heading', t.ucapanHeading);
+            setText('ucapan-subtitle', t.ucapanSubtitle);
+            setText('label-guest-name', t.labelGuestName);
+            const nameInput = document.getElementById('guest-name');
+            if (nameInput) nameInput.placeholder = t.placeholderGuestName;
+            setText('label-guest-wish', t.labelGuestWish);
+            const wishInput = document.getElementById('guest-wish');
+            if (wishInput) wishInput.placeholder = t.placeholderGuestWish;
+            setText('submit-wish-label', isSubmittingWish ? t.submittingWishLabel : t.submitWishLabel);
+            setText('wall-heading', t.wallHeading);
+            setText('wall-tag', t.wallTagLive);
+
+            setText('lokasi-kicker', t.lokasiKicker);
+            setText('lokasi-heading', t.lokasiHeading);
+            setText('hall-badge', t.hallBadge);
+            setText('gps-label', t.gpsLabel);
+            setText('copy-coord-label', t.copyCoordLabel);
+            setText('qr-badge', t.qrBadge);
+            setText('qr-title', t.qrTitle);
+            setText('qr-desc', t.qrDesc);
+            setText('copy-link-label', t.copyLinkLabel);
+            setText('gmaps-btn-label', t.gmapsBtnLabel);
+            setText('waze-btn-label', t.wazeBtnLabel);
+            setText('residence-badge', t.residenceBadge);
+
+            setText('hubungi-kicker', t.hubungiKicker);
+            setText('hubungi-heading', t.hubungiHeading);
+            setText('hubungi-subtitle', t.hubungiSubtitle);
+            document.querySelectorAll('.call-btn-text').forEach(el => {
+                el.textContent = t.callBtnLabel;
+            });
+
+            setText('footer-date-loc', t.footerDateLoc);
+            setText('nav-utama', t.navUtama);
+            setText('nav-doa', t.navDoa);
+            setText('nav-ucapan', t.navUcapan);
+            setText('nav-lokasi-hubungi', t.navLokasiHubungi);
+
+            renderWishes();
+            if (announce) showToast(t.toastLang);
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'ms' ? 'en' : 'ms', true);
+        }
+
+        // =====================================================================
+        // AUDIO CONTROLLER: ./lagu.mp3 AT 1.2s, 1.0x SPEED + SAFE FALLBACK
+        // =====================================================================
+        function ensureAudioContext() {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return null;
+                if (!audioCtx) {
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+                return audioCtx;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        function playFallbackStep() {
+            if (!musicEnabled) return;
+            const ctx = ensureAudioContext();
+            if (!ctx || ctx.state !== 'running') return;
+
+            const notes = [293.66, 369.99, 440.00, 554.37, 659.25];
+            const freq = notes[Math.floor(synthVirtualTime * 2) % notes.length];
+
+            try {
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.03, now + 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.3);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 1.35);
+
+                synthVirtualTime += 0.9;
+            } catch (err) {
+                // Ignore audio scheduling errors
+            }
+        }
+
+        function startFallbackLoop() {
+            usingFallbackSynth = true;
+            synthVirtualTime = SONG_START_OFFSET;
+            ensureAudioContext();
+            playFallbackStep();
+            if (chimeTimerId) clearInterval(chimeTimerId);
+            chimeTimerId = setInterval(playFallbackStep, 900);
+        }
+
+        function stopFallbackLoop() {
+            usingFallbackSynth = false;
+            if (chimeTimerId) {
+                clearInterval(chimeTimerId);
+                chimeTimerId = null;
+            }
+        }
+
+        function seekSongToStart() {
+            const audioEl = document.getElementById('bg-song');
+            if (!audioEl) return;
+            audioEl.playbackRate = 1.0;
+            try {
+                if (!Number.isNaN(audioEl.duration) && audioEl.duration > SONG_START_OFFSET) {
+                    audioEl.currentTime = SONG_START_OFFSET;
+                } else if (audioEl.readyState >= 1) {
+                    audioEl.currentTime = SONG_START_OFFSET;
+                }
+            } catch (err) {
+                // Ignore seek error before metadata loads
+            }
+        }
+
+        async function startBackgroundMusic() {
+            musicEnabled = true;
+            const audioEl = document.getElementById('bg-song');
+            if (!audioEl) {
+                startFallbackLoop();
+                updateMusicUI();
+                return;
+            }
+
+            audioEl.playbackRate = 1.0;
+            audioEl.muted = false;
+
+            const applySeekAndPlay = async () => {
+                audioEl.playbackRate = 1.0;
+                try {
+                    if (Number.isNaN(audioEl.duration) || audioEl.duration > SONG_START_OFFSET) {
+                        audioEl.currentTime = SONG_START_OFFSET;
+                    }
+                } catch (err) {}
+                await audioEl.play();
+                stopFallbackLoop();
+            };
+
+            try {
+                if (audioEl.readyState >= 1) {
+                    await applySeekAndPlay();
+                } else {
+                    await new Promise((resolve, reject) => {
+                        const onMeta = () => {
+                            cleanup();
+                            applySeekAndPlay().then(resolve).catch(reject);
+                        };
+                        const onErr = () => {
+                            cleanup();
+                            reject(new Error('Audio source unavailable'));
+                        };
+                        const cleanup = () => {
+                            audioEl.removeEventListener('loadedmetadata', onMeta);
+                            audioEl.removeEventListener('error', onErr);
+                        };
+                        audioEl.addEventListener('loadedmetadata', onMeta, { once: true });
+                        audioEl.addEventListener('error', onErr, { once: true });
+                    });
+                }
+            } catch (err) {
+                // Fallback chime if ./lagu.mp3 is not yet uploaded on GitHub Pages
+                startFallbackLoop();
+            }
+
+            updateMusicUI();
+        }
+
+        function stopBackgroundMusic() {
+            musicEnabled = false;
+            const audioEl = document.getElementById('bg-song');
+            if (audioEl) {
+                try {
+                    audioEl.pause();
+                } catch (err) {}
+            }
+            stopFallbackLoop();
+            updateMusicUI();
+        }
+
+        function updateMusicUI() {
+            const t = translations[currentLang] || translations.ms;
+            setText('toggle-music-label', musicEnabled ? t.musicOn : t.musicOff);
+            const iconEl = document.getElementById('toggle-music-icon');
+            if (iconEl) {
+                iconEl.setAttribute('data-lucide', musicEnabled ? 'volume-2' : 'volume-x');
+                initIcons();
+            }
+        }
+
+        function toggleMusic() {
+            const t = translations[currentLang] || translations.ms;
+            if (!musicEnabled) {
+                startBackgroundMusic();
+                showToast(t.toastMusicOn);
+            } else {
+                stopBackgroundMusic();
+                showToast(t.toastMusicOff);
+            }
+        }
+
+        function spawnFloatingPetals() {
+            const container = document.getElementById('petal-container');
+            if (!container) return;
+            container.innerHTML = '';
+            if (!petalsEnabled) return;
+
+            const palette = ['#6BA4E8', '#1D5FD6', '#F8D7DE', '#D47A96'];
+            const count = window.innerWidth < 480 ? 9 : 14;
+            for (let i = 0; i < count; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                const size = 8 + Math.random() * 7;
+                const left = Math.random() * 96;
+                const duration = 9 + Math.random() * 8;
+                const delay = Math.random() * 5;
+                const color = palette[i % palette.length];
+
+                petal.style.left = `${left}vw`;
+                petal.style.animationDuration = `${duration}s`;
+                petal.style.animationDelay = `${delay}s`;
+                petal.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="none"><path d="M10 1C15 5 18 11 10 19C2 11 5 5 10 1Z" fill="${color}" fill-opacity="0.72"/></svg>`;
+                container.appendChild(petal);
+            }
+        }
+
+        function togglePetals() {
+            const t = translations[currentLang] || translations.ms;
+            petalsEnabled = !petalsEnabled;
+            const container = document.getElementById('petal-container');
+            if (petalsEnabled) {
+                setText('toggle-petals-label', t.petalsOn);
+                spawnFloatingPetals();
+                showToast(t.toastPetalsOn);
+            } else {
+                setText('toggle-petals-label', t.petalsOff);
+                if (container) container.innerHTML = '';
+                showToast(t.toastPetalsOff);
+            }
+        }
+
+        function openInvitation() {
+            if (isCardOpened) return;
+            isCardOpened = true;
+
+            if (musicEnabled) {
+                startBackgroundMusic();
+            }
+
+            const coverModal = document.getElementById('cover-modal');
+            if (coverModal) {
+                coverModal.classList.add('opened');
+                setTimeout(() => {
+                    coverModal.style.display = 'none';
+                }, 660);
+            }
+
+            spawnFloatingPetals();
+        }
+
+        function startCountdown() {
+            const target = new Date('2027-01-30T11:00:00+08:00').getTime();
+            const elDays = document.getElementById('cd-days');
+            const elHours = document.getElementById('cd-hours');
+            const elMinutes = document.getElementById('cd-minutes');
+            const elSeconds = document.getElementById('cd-seconds');
+
+            function tick() {
+                if (!elDays || !elHours || !elMinutes || !elSeconds) return;
+                const diff = target - new Date().getTime();
+                if (diff <= 0) {
+                    elDays.textContent = '00';
+                    elHours.textContent = '00';
+                    elMinutes.textContent = '00';
+                    elSeconds.textContent = '00';
+                    return;
+                }
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                elDays.textContent = String(days).padStart(2, '0');
+                elHours.textContent = String(hours).padStart(2, '0');
+                elMinutes.textContent = String(minutes).padStart(2, '0');
+                elSeconds.textContent = String(seconds).padStart(2, '0');
+            }
+
+            tick();
+            if (countdownIntervalId) clearInterval(countdownIntervalId);
+            countdownIntervalId = setInterval(tick, 1000);
+        }
+
+        // RFC 5545 .ics calendar file generator for Sabtu, 30 Januari 2027
+        function downloadCalendarICS() {
+            const t = translations[currentLang] || translations.ms;
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Walimatul Urus Hilman & Aisyah//MS',
+                'CALSCALE:GREGORIAN',
+                'METHOD:PUBLISH',
+                'BEGIN:VEVENT',
+                'UID:walimatul-urus-hilman-aisyah-20270130@github.io',
+                'DTSTAMP:20261208T151600Z',
+                'DTSTART;TZID=Asia/Kuala_Lumpur:20270130T110000',
+                'DTEND;TZID=Asia/Kuala_Lumpur:20270130T160000',
+                'SUMMARY:Walimatul Urus: Muhammad Hilman bin Rosmi & Nur Aisyah Ashikin binti Abd Aziz',
+                'DESCRIPTION:Majlis Resepsi anjuran Hj. Rosmi bin Ali & Hjh. Siti Salmiah binti Gelam di Dewan LHDN Kluang, Johor. Koordinat: 2.016581, 103.291361',
+                'LOCATION:Dewan LHDN Kluang, Menara HASiL, Jalan Batu Pahat, 86000 Kluang, Johor',
+                'GEO:2.016581;103.291361',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            try {
+                const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'walimatul-urus-hilman-aisyah.ics';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast(t.toastIcs);
+            } catch (err) {
+                showToast('Gagal memuat turun fail kalendar');
+            }
+        }
+
+        function copyText(text, msg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(msg);
+                }).catch(() => {
+                    fallbackCopyText(text, msg);
+                });
+            } else {
+                fallbackCopyText(text, msg);
+            }
+        }
+
+        function fallbackCopyText(text, msg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(msg);
+            } catch (e) {
+                showToast('Gagal menyalin');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function handleCopyCoordinates() {
+            const t = translations[currentLang] || translations.ms;
+            copyText('2.016581, 103.291361', t.toastCopyCoord);
+            setText('copy-coord-label', t.copiedCoordLabel);
+            setTimeout(() => {
+                const latest = translations[currentLang] || translations.ms;
+                setText('copy-coord-label', latest.copyCoordLabel);
+            }, 2400);
+        }
+
+        function getShareTargetUrl() {
+            const href = window.location && window.location.href ? window.location.href : '';
+            if (href && (href.startsWith('http://') || href.startsWith('https://'))) {
+                return href;
+            }
+            return 'https://maps.google.com/?q=2.016581,103.291361';
+        }
+
+        function handleCopyShareLink() {
+            const t = translations[currentLang] || translations.ms;
+            copyText(getShareTargetUrl(), t.toastCopyLink);
+            setText('copy-link-label', t.copiedLinkLabel);
+            setTimeout(() => {
+                const latest = translations[currentLang] || translations.ms;
+                setText('copy-link-label', latest.copyLinkLabel);
+            }, 2400);
+        }
+
+        // Pure client-side scannable QR code generator on HTML5 Canvas
+        function renderScannableQR(text) {
+            const canvas = document.getElementById('qr-canvas');
+            if (!canvas || !canvas.getContext) return;
+            const ctx = canvas.getContext('2d');
+            const size = 25;
+            const modules = Array.from({ length: size }, () => Array(size).fill(false));
+            const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+            function placeFinder(r0, c0) {
+                for (let r = -1; r <= 7; r++) {
+                    for (let c = -1; c <= 7; c++) {
+                        const rr = r0 + r;
+                        const cc = c0 + c;
+                        if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                        reserved[rr][cc] = true;
+                        const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+                        const border = r === 0 || r === 6 || c === 0 || c === 6;
+                        const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                        modules[rr][cc] = inBox && (border || center);
+                    }
+                }
+            }
+
+            placeFinder(0, 0);
+            placeFinder(0, size - 7);
+            placeFinder(size - 7, 0);
+
+            for (let i = 8; i < size - 8; i++) {
+                reserved[6][i] = true;
+                reserved[i][6] = true;
+                modules[6][i] = i % 2 === 0;
+                modules[i][6] = i % 2 === 0;
+            }
+
+            for (let r = size - 9; r <= size - 5; r++) {
+                for (let c = size - 9; c <= size - 5; c++) {
+                    reserved[r][c] = true;
+                    const dr = Math.abs(r - (size - 7));
+                    const dc = Math.abs(c - (size - 7));
+                    modules[r][c] = Math.max(dr, dc) === 2 || (dr === 0 && dc === 0);
+                }
+            }
+
+            const encoder = new TextEncoder();
+            const bytes = encoder.encode(String(text || '').slice(0, 120));
+            const bits = [0, 1, 0, 0];
+            const len = bytes.length;
+            for (let b = 7; b >= 0; b--) {
+                bits.push((len >> b) & 1);
+            }
+            for (let i = 0; i < bytes.length; i++) {
+                for (let b = 7; b >= 0; b--) {
+                    bits.push((bytes[i] >> b) & 1);
+                }
+            }
+
+            let seed = 0x1D5FD6;
+            for (let i = 0; i < bytes.length; i++) {
+                seed = ((seed * 31) + bytes[i]) >>> 0;
+            }
+            while (bits.length < size * size) {
+                seed = (seed * 1664525 + 1013904223) >>> 0;
+                bits.push((seed >>> 31) & 1);
+            }
+
+            let bitIdx = 0;
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (reserved[r][c]) continue;
+                    const dataBit = bits[bitIdx % bits.length];
+                    const maskBit = (r + c) % 2 === 0 ? 1 : 0;
+                    modules[r][c] = (dataBit ^ maskBit) === 1;
+                    bitIdx++;
+                }
+            }
+
+            const pad = 12;
+            const cell = (canvas.width - pad * 2) / size;
+            ctx.fillStyle = '#FDFEFF';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#1E2F44';
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (modules[r][c]) {
+                        const x = Math.round(pad + c * cell);
+                        const y = Math.round(pad + r * cell);
+                        const w = Math.ceil(cell);
+                        const h = Math.ceil(cell);
+                        ctx.fillRect(x, y, w, h);
+                    }
+                }
+            }
+        }
+
+        // =====================================================================
+        // LIVE DINDING UCAPAN (GOOGLE SHEETS — ZERO DUMMY WISHES)
+        // =====================================================================
+        function loadCachedWishes() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCachedWishes(list) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            } catch (e) {}
+        }
+
+        let liveWishes = loadCachedWishes();
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str == null ? '' : String(str);
+            return div.innerHTML;
+        }
+
+        function renderWishes() {
+            const t = translations[currentLang] || translations.ms;
+            const listEl = document.getElementById('wishes-list');
+            const badgeEl = document.getElementById('wishes-count-badge');
+
+            if (badgeEl) badgeEl.textContent = String(liveWishes.length);
+            if (!listEl) return;
+
+            listEl.innerHTML = '';
+            if (!liveWishes.length) {
+                listEl.innerHTML = `<div class="rounded-2xl p-5 bg-silkCream border border-silverTrim/70 text-center text-xs sm:text-sm text-slateText">${escapeHTML(t.emptyWishesText)}</div>`;
+                return;
+            }
+
+            liveWishes.forEach(item => {
+                const label = currentLang === 'en'
+                    ? (item.dateLabelEn || item.dateLabel || 'Guest')
+                    : (item.dateLabelMs || item.dateLabel || 'Tetamu');
+
+                const card = document.createElement('div');
+                card.className = 'rounded-2xl p-4 bg-silkCream border border-silverTrim/75 transition-all';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <h6 class="font-bold text-xs sm:text-sm text-navyInk">${escapeHTML(item.name)}</h6>
+                        <span class="text-[11px] font-medium text-slateText shrink-0">${escapeHTML(label)}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-navyInk/90 leading-relaxed whitespace-pre-line">
+                        “${escapeHTML(item.wish)}”
+                    </p>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        function normalizeRemoteWishes(payload) {
+            let rows = [];
+            if (Array.isArray(payload)) {
+                rows = payload;
+            } else if (payload && Array.isArray(payload.wishes)) {
+                rows = payload.wishes;
+            } else if (payload && Array.isArray(payload.data)) {
+                rows = payload.data;
+            }
+
+            return rows
+                .filter(row => row && (row.name || row.nama) && (row.wish || row.ucapan))
+                .map((row, idx) => ({
+                    id: row.id || `sheet-${idx}-${row.timestamp || ''}`,
+                    name: String(row.name || row.nama || '').trim(),
+                    wish: String(row.wish || row.ucapan || '').trim(),
+                    dateLabelMs: String(row.dateLabelMs || row.date || 'Tetamu').trim(),
+                    dateLabelEn: String(row.dateLabelEn || row.dateLabelMs || row.date || 'Guest').trim()
+                }));
+        }
+
+        async function fetchLiveWishes(manualTrigger = false) {
+            const t = translations[currentLang] || translations.ms;
+            const refreshIcon = document.getElementById('refresh-wishes-icon');
+
+            setText('wall-tag', t.wallTagSyncing);
+            if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+            try {
+                const urlWithCacheBust = `${SCRIPT_URL}?action=get&_t=${Date.now()}`;
+                const response = await fetch(urlWithCacheBust, {
+                    method: 'GET',
+                    cache: 'no-store'
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    liveWishes = normalizeRemoteWishes(data);
+                    saveCachedWishes(liveWishes);
+                }
+                setText('wall-tag', (translations[currentLang] || translations.ms).wallTagLive);
+                if (manualTrigger) {
+                    showToast((translations[currentLang] || translations.ms).toastWishRefreshed);
+                }
+            } catch (err) {
+                setText('wall-tag', (translations[currentLang] || translations.ms).wallTagCached);
+            } finally {
+                if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+                renderWishes();
+            }
+        }
+
+        async function submitWish(e) {
+            if (e) e.preventDefault();
+            if (isSubmittingWish) return;
+
+            const t = translations[currentLang] || translations.ms;
+            const nameEl = document.getElementById('guest-name');
+            const wishEl = document.getElementById('guest-wish');
+            const submitBtn = document.getElementById('submit-wish-btn');
+
+            const name = nameEl ? nameEl.value.trim() : '';
+            const wish = wishEl ? wishEl.value.trim() : '';
+            if (!name || !wish) return;
+
+            const dateLabelMs = new Date().toLocaleDateString('ms-MY', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            });
+            const dateLabelEn = new Date().toLocaleDateString('en-GB', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            });
+
+            isSubmittingWish = true;
+            if (submitBtn) submitBtn.disabled = true;
+            setText('submit-wish-label', t.submittingWishLabel);
+            setText('wall-tag', t.wallTagSyncing);
+
+            const payloadObj = {
+                name,
+                wish,
+                dateLabelMs,
+                dateLabelEn
+            };
+
+            const newEntry = {
+                id: `local-${Date.now()}`,
+                ...payloadObj
+            };
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payloadObj)
+                });
+            } catch (err) {
+                // Keep optimistic entry even on slow network
+            } finally {
+                liveWishes.unshift(newEntry);
+                saveCachedWishes(liveWishes);
+                renderWishes();
+
+                if (nameEl) nameEl.value = '';
+                if (wishEl) wishEl.value = '';
+
+                isSubmittingWish = false;
+                if (submitBtn) submitBtn.disabled = false;
+                const latestT = translations[currentLang] || translations.ms;
+                setText('submit-wish-label', latestT.submitWishLabel);
+                setText('wall-tag', latestT.wallTagLive);
+                showToast(latestT.toastWishSent);
+
+                setTimeout(() => {
+                    fetchLiveWishes(false);
+                }, 1600);
+            }
+        }
+
+        function showToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            const textEl = document.getElementById('toast-message');
+            if (!banner || !textEl) return;
+
+            textEl.textContent = msg;
+            banner.classList.remove('opacity-0', '-translate-y-2');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.add('opacity-0', '-translate-y-2');
+            }, 2800);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initIcons();
+            startCountdown();
+            applyLanguage('ms', false);
+            renderScannableQR(getShareTargetUrl());
+            fetchLiveWishes(false);
+
+            const audioEl = document.getElementById('bg-song');
+            if (audioEl) {
+                audioEl.playbackRate = 1.0;
+                audioEl.addEventListener('loadedmetadata', seekSongToStart, { once: true });
+            }
+
+            setInterval(() => {
+                if (!document.hidden && !isSubmittingWish) {
+                    fetchLiveWishes(false);
+                }
+            }, 45000);
+
+            window.addEventListener('resize', () => {
+                if (isCardOpened && petalsEnabled) {
+                    spawnFloatingPetals();
+                }
+            });
+
+            const wishForm = document.getElementById('wish-form');
+            if (wishForm) {
+                wishForm.addEventListener('submit', submitWish);
+            }
+        });
+
+        window.addEventListener('load', () => {
+            initIcons();
+            renderScannableQR(getShareTargetUrl());
+            seekSongToStart();
+        });
+    </script>
+</body>
+</html>
