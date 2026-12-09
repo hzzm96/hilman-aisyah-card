@@ -177,6 +177,7 @@
             scrollbar-width: thin;
             scrollbar-color: #9FC2EA #F2F6FB;
             -webkit-overflow-scrolling: touch;
+            overflow-x: hidden;
         }
         .wishes-scroll::-webkit-scrollbar {
             width: 6px;
@@ -191,6 +192,12 @@
         }
         .wishes-scroll::-webkit-scrollbar-thumb:hover {
             background: #6BA4E8;
+        }
+
+        .wish-wrap-text {
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            min-width: 0;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -226,8 +233,10 @@
 </head>
 <body class="font-sans antialiased selection:bg-blushAttire selection:text-navyInk">
 
-    <!-- Local MP3 audio element for GitHub Pages (starts at 1.2s, 1.0x normal speed) -->
-    <audio id="bg-song" src="./lagu.mp3" preload="auto" playsinline loop></audio>
+    <!-- YouTube Music Player (https://youtu.be/c2ZOc3UJXPY?si=E9q8PNeUNV7jnVWQ) -->
+    <div id="yt-music-host" aria-hidden="true" class="fixed -left-[9999px] -top-[9999px] w-1 h-1 overflow-hidden pointer-events-none">
+        <div id="yt-player"></div>
+    </div>
 
     <!-- Floating floral petals container -->
     <div id="petal-container" aria-hidden="true" class="pointer-events-none"></div>
@@ -493,34 +502,33 @@
                  3. HOSTS, COUPLE, SCHEDULE, COUNTDOWN & CALENDAR
                  =============================================================== -->
             <section class="px-5 sm:px-9 py-8 text-center border-t border-silverTrim/50">
-                <p id="host-intro-text" class="text-sm text-slateText leading-relaxed mb-4">
-                    Dengan penuh kesyukuran ke hadrat Ilahi, kami
-                </p>
-
-                <!-- Parents / Hosts -->
-                <div class="bg-silkCream rounded-3xl px-5 py-5 sm:px-7 sm:py-6 border border-silverTrim/80 shadow-2xs mb-5 max-w-md mx-auto">
-                    <p class="font-serif text-xl sm:text-2xl font-bold text-navyInk leading-snug">
-                        Hj. Rosmi bin Ali
+                <!-- Single Outer Box Without Inner Boxes: "Dengan penuh kesyukuran ke hadrat Ilahi, kami" Until Bride Name -->
+                <div class="bg-silkCream rounded-3xl px-5 py-6 sm:px-7 sm:py-7 border border-silverTrim/80 shadow-2xs mb-7 max-w-md mx-auto">
+                    <p id="host-intro-text" class="text-sm text-slateText leading-relaxed mb-4">
+                        Dengan penuh kesyukuran ke hadrat Ilahi, kami
                     </p>
-                    <div class="my-1.5 flex items-center justify-center gap-2.5">
-                        <span class="h-[1px] w-7 bg-blushRose/40"></span>
-                        <span class="font-serif italic text-blushRose text-lg leading-none">&amp;</span>
-                        <span class="h-[1px] w-7 bg-blushRose/40"></span>
+
+                    <!-- Parents / Hosts -->
+                    <div class="mb-5">
+                        <p class="font-serif text-xl sm:text-2xl font-bold text-navyInk leading-snug">
+                            Hj. Rosmi bin Ali
+                        </p>
+                        <div class="my-1.5 flex items-center justify-center gap-2.5">
+                            <span class="h-[1px] w-7 bg-blushRose/40"></span>
+                            <span class="font-serif italic text-blushRose text-lg leading-none">&amp;</span>
+                            <span class="h-[1px] w-7 bg-blushRose/40"></span>
+                        </div>
+                        <p class="font-serif text-xl sm:text-2xl font-bold text-navyInk leading-snug">
+                            Hjh. Siti Salmiah binti Gelam
+                        </p>
                     </div>
-                    <p class="font-serif text-xl sm:text-2xl font-bold text-navyInk leading-snug">
-                        Hjh. Siti Salmiah binti Gelam
-                    </p>
-                </div>
 
-                <!-- Invitation Sentence -->
-                <div class="rounded-2xl px-4 py-3.5 bg-iceBlue/45 border border-silverTrim/50 max-w-md mx-auto mb-6">
-                    <p id="invite-body-text" class="text-xs sm:text-sm text-slateText leading-relaxed">
+                    <!-- Invitation Sentence -->
+                    <p id="invite-body-text" class="text-xs sm:text-sm text-slateText leading-relaxed mb-6">
                         Dengan segala hormatnya menjemput Dato’ / Datin / Tuan / Puan / Encik / Cik ke Majlis Resepsi perkahwinan putera kami
                     </p>
-                </div>
 
-                <!-- Couple Names: Identical Font Size & Clean (No 'MEMPELAI DIRAI' Badge) -->
-                <div class="relative py-6 px-3 sm:px-5 rounded-3xl bg-gradient-to-br from-iceBlue/80 via-pelaminWhite to-blushAttire/45 border border-silverTrim/80 shadow-2xs mb-7">
+                    <!-- Couple Names: Identical Font Size & Clean (No 'MEMPELAI DIRAI' Badge) -->
                     <h3 class="font-serif font-bold text-navyInk couple-name-card">
                         Muhammad Hilman bin Rosmi
                     </h3>
@@ -661,18 +669,24 @@
 
                 <form id="wish-form" class="space-y-4">
                     <div>
-                        <label for="guest-name" class="block text-xs font-bold text-navyInk mb-1.5">
-                            <span id="label-guest-name">Nama Anda</span> <span class="text-blushRose">*</span>
-                        </label>
-                        <input type="text" id="guest-name" required placeholder="Contoh: Ahmad Zulkifli & Keluarga"
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <label for="guest-name" class="block text-xs font-bold text-navyInk">
+                                <span id="label-guest-name">Nama Anda</span> <span class="text-blushRose">*</span>
+                            </label>
+                            <span id="guest-name-counter" class="text-[11px] font-semibold text-slateText tabular-nums">0/15</span>
+                        </div>
+                        <input type="text" id="guest-name" maxlength="15" required placeholder="Contoh: Ahmad Zulkifli & Keluarga"
                             class="touch-btn w-full px-4 py-3 rounded-2xl bg-silkCream border border-silverTrim/80 text-sm text-navyInk placeholder:text-slateText/60 focus:outline-none focus:border-royalBlue focus:bg-white transition-colors">
                     </div>
 
                     <div>
-                        <label for="guest-wish" class="block text-xs font-bold text-navyInk mb-1.5">
-                            <span id="label-guest-wish">Ucapan &amp; Doa</span> <span class="text-blushRose">*</span>
-                        </label>
-                        <textarea id="guest-wish" rows="3" required placeholder="Tuliskan ucapan dan doa buat mempelai..."
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <label for="guest-wish" class="block text-xs font-bold text-navyInk">
+                                <span id="label-guest-wish">Ucapan &amp; Doa</span> <span class="text-blushRose">*</span>
+                            </label>
+                            <span id="guest-wish-counter" class="text-[11px] font-semibold text-slateText tabular-nums">0/280</span>
+                        </div>
+                        <textarea id="guest-wish" rows="3" maxlength="280" required placeholder="Tuliskan ucapan dan doa buat mempelai..."
                             class="w-full px-4 py-3 rounded-2xl bg-silkCream border border-silverTrim/80 text-sm text-navyInk placeholder:text-slateText/60 focus:outline-none focus:border-royalBlue focus:bg-white transition-colors resize-y min-h-[88px]"></textarea>
                     </div>
 
@@ -700,7 +714,7 @@
                         </div>
                     </div>
 
-                    <div id="wishes-list" class="wishes-scroll space-y-3 max-h-80 overflow-y-auto pr-1.5">
+                    <div id="wishes-list" class="wishes-scroll space-y-3 max-h-80 overflow-y-auto overflow-x-hidden pr-1.5">
                         <!-- Rendered dynamically from Google Sheets -->
                     </div>
                 </div>
@@ -954,6 +968,9 @@
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzUE-rqO3wxggJYxuVseSyz1tHeaxGQeD9Q7LoWxhHMRmR8r6Yg06fxDnCwyMWmTy7HYw/exec';
         const STORAGE_KEY = 'hilman_aisyah_wishes_live_v1';
         const SONG_START_OFFSET = 1.2;
+        const YT_MUSIC_VIDEO_ID = 'c2ZOc3UJXPY';
+        const MAX_NAME_CHARS = 15;
+        const MAX_WISH_CHARS = 280;
 
         let currentLang = 'ms';
         let isCardOpened = false;
@@ -963,7 +980,12 @@
         let toastTimeout = null;
         let isSubmittingWish = false;
 
-        // Soft fallback chime loop if ./lagu.mp3 is missing during preview or before upload
+        // YouTube IFrame API controller for https://youtu.be/c2ZOc3UJXPY?si=E9q8PNeUNV7jnVWQ
+        let ytPlayer = null;
+        let ytReady = false;
+        let ytApiLoading = false;
+
+        // Soft fallback chime loop if YouTube player is blocked/unavailable
         let audioCtx = null;
         let chimeTimerId = null;
         let synthVirtualTime = SONG_START_OFFSET;
@@ -1179,6 +1201,7 @@
             setText('label-guest-wish', t.labelGuestWish);
             const wishInput = document.getElementById('guest-wish');
             if (wishInput) wishInput.placeholder = t.placeholderGuestWish;
+            updateWishCounters();
             setText('submit-wish-label', isSubmittingWish ? t.submittingWishLabel : t.submitWishLabel);
             setText('wall-heading', t.wallHeading);
             setText('wall-tag', t.wallTagLive);
@@ -1218,8 +1241,70 @@
         }
 
         // =====================================================================
-        // AUDIO CONTROLLER: ./lagu.mp3 AT 1.2s, 1.0x SPEED + SAFE FALLBACK
+        // AUDIO CONTROLLER: YOUTUBE c2ZOc3UJXPY AT 1.2s, 1.0x SPEED + FALLBACK
         // =====================================================================
+        function ensureYouTubePlayer() {
+            if (ytPlayer) return;
+            if (window.YT && typeof window.YT.Player === 'function') {
+                ytPlayer = new window.YT.Player('yt-player', {
+                    height: '1',
+                    width: '1',
+                    videoId: YT_MUSIC_VIDEO_ID,
+                    playerVars: {
+                        autoplay: 0,
+                        start: Math.floor(SONG_START_OFFSET),
+                        loop: 1,
+                        playlist: YT_MUSIC_VIDEO_ID,
+                        rel: 0,
+                        modestbranding: 1,
+                        playsinline: 1
+                    },
+                    events: {
+                        onReady: function(event) {
+                            ytReady = true;
+                            try {
+                                event.target.setPlaybackRate(1.0);
+                                event.target.unMute();
+                                event.target.setVolume(100);
+                            } catch (err) {}
+                            if (isCardOpened && musicEnabled) {
+                                seekSongToStart();
+                                event.target.playVideo();
+                                stopFallbackLoop();
+                            }
+                        },
+                        onStateChange: function(event) {
+                            if (window.YT && event.data === window.YT.PlayerState.PLAYING) {
+                                stopFallbackLoop();
+                                try {
+                                    if (event.target.getPlaybackRate() !== 1.0) {
+                                        event.target.setPlaybackRate(1.0);
+                                    }
+                                } catch (err) {}
+                            }
+                        },
+                        onError: function() {
+                            if (musicEnabled) startFallbackLoop();
+                        }
+                    }
+                });
+                return;
+            }
+
+            if (!ytApiLoading) {
+                ytApiLoading = true;
+                const prevReady = window.onYouTubeIframeAPIReady;
+                window.onYouTubeIframeAPIReady = function() {
+                    if (typeof prevReady === 'function') prevReady();
+                    ensureYouTubePlayer();
+                };
+                const tag = document.createElement('script');
+                tag.src = 'https://www.youtube.com/iframe_api';
+                tag.async = true;
+                document.head.appendChild(tag);
+            }
+        }
+
         function ensureAudioContext() {
             try {
                 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -1284,66 +1369,31 @@
         }
 
         function seekSongToStart() {
-            const audioEl = document.getElementById('bg-song');
-            if (!audioEl) return;
-            audioEl.playbackRate = 1.0;
-            try {
-                if (!Number.isNaN(audioEl.duration) && audioEl.duration > SONG_START_OFFSET) {
-                    audioEl.currentTime = SONG_START_OFFSET;
-                } else if (audioEl.readyState >= 1) {
-                    audioEl.currentTime = SONG_START_OFFSET;
-                }
-            } catch (err) {
-                // Ignore seek error before metadata loads
+            if (ytReady && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+                try {
+                    if (typeof ytPlayer.setPlaybackRate === 'function') {
+                        ytPlayer.setPlaybackRate(1.0);
+                    }
+                    ytPlayer.seekTo(SONG_START_OFFSET, true);
+                } catch (err) {}
             }
         }
 
         async function startBackgroundMusic() {
             musicEnabled = true;
-            const audioEl = document.getElementById('bg-song');
-            if (!audioEl) {
-                startFallbackLoop();
-                updateMusicUI();
-                return;
-            }
+            ensureYouTubePlayer();
 
-            audioEl.playbackRate = 1.0;
-            audioEl.muted = false;
-
-            const applySeekAndPlay = async () => {
-                audioEl.playbackRate = 1.0;
+            if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
                 try {
-                    if (Number.isNaN(audioEl.duration) || audioEl.duration > SONG_START_OFFSET) {
-                        audioEl.currentTime = SONG_START_OFFSET;
-                    }
-                } catch (err) {}
-                await audioEl.play();
-                stopFallbackLoop();
-            };
-
-            try {
-                if (audioEl.readyState >= 1) {
-                    await applySeekAndPlay();
-                } else {
-                    await new Promise((resolve, reject) => {
-                        const onMeta = () => {
-                            cleanup();
-                            applySeekAndPlay().then(resolve).catch(reject);
-                        };
-                        const onErr = () => {
-                            cleanup();
-                            reject(new Error('Audio source unavailable'));
-                        };
-                        const cleanup = () => {
-                            audioEl.removeEventListener('loadedmetadata', onMeta);
-                            audioEl.removeEventListener('error', onErr);
-                        };
-                        audioEl.addEventListener('loadedmetadata', onMeta, { once: true });
-                        audioEl.addEventListener('error', onErr, { once: true });
-                    });
+                    if (typeof ytPlayer.unMute === 'function') ytPlayer.unMute();
+                    if (typeof ytPlayer.setVolume === 'function') ytPlayer.setVolume(100);
+                    seekSongToStart();
+                    ytPlayer.playVideo();
+                    stopFallbackLoop();
+                } catch (err) {
+                    startFallbackLoop();
                 }
-            } catch (err) {
-                // Fallback chime if ./lagu.mp3 is not yet uploaded on GitHub Pages
+            } else {
                 startFallbackLoop();
             }
 
@@ -1352,10 +1402,9 @@
 
         function stopBackgroundMusic() {
             musicEnabled = false;
-            const audioEl = document.getElementById('bg-song');
-            if (audioEl) {
+            if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
                 try {
-                    audioEl.pause();
+                    ytPlayer.pauseVideo();
                 } catch (err) {}
             }
             stopFallbackLoop();
@@ -1713,18 +1762,43 @@
                     : (item.dateLabelMs || item.dateLabel || 'Tetamu');
 
                 const card = document.createElement('div');
-                card.className = 'rounded-2xl p-4 bg-silkCream border border-silverTrim/75 transition-all';
+                card.className = 'rounded-2xl p-4 bg-silkCream border border-silverTrim/75 transition-all w-full max-w-full overflow-hidden min-w-0';
                 card.innerHTML = `
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <h6 class="font-bold text-xs sm:text-sm text-navyInk">${escapeHTML(item.name)}</h6>
-                        <span class="text-[11px] font-medium text-slateText shrink-0">${escapeHTML(label)}</span>
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 mb-1.5 min-w-0">
+                        <h6 class="wish-wrap-text font-bold text-xs sm:text-sm text-navyInk flex-1">${escapeHTML(item.name)}</h6>
+                        <span class="wish-wrap-text text-[11px] font-medium text-slateText">${escapeHTML(label)}</span>
                     </div>
-                    <p class="text-xs sm:text-sm text-navyInk/90 leading-relaxed whitespace-pre-line">
+                    <p class="wish-wrap-text text-xs sm:text-sm text-navyInk/90 leading-relaxed whitespace-pre-line">
                         “${escapeHTML(item.wish)}”
                     </p>
                 `;
                 listEl.appendChild(card);
             });
+        }
+
+        function updateWishCounters() {
+            const nameEl = document.getElementById('guest-name');
+            const wishEl = document.getElementById('guest-wish');
+            const nameCounter = document.getElementById('guest-name-counter');
+            const wishCounter = document.getElementById('guest-wish-counter');
+
+            if (nameEl) {
+                if (nameEl.value.length > MAX_NAME_CHARS) {
+                    nameEl.value = nameEl.value.slice(0, MAX_NAME_CHARS);
+                }
+                if (nameCounter) {
+                    nameCounter.textContent = `${nameEl.value.length}/${MAX_NAME_CHARS}`;
+                }
+            }
+
+            if (wishEl) {
+                if (wishEl.value.length > MAX_WISH_CHARS) {
+                    wishEl.value = wishEl.value.slice(0, MAX_WISH_CHARS);
+                }
+                if (wishCounter) {
+                    wishCounter.textContent = `${wishEl.value.length}/${MAX_WISH_CHARS}`;
+                }
+            }
         }
 
         function normalizeRemoteWishes(payload) {
@@ -1788,8 +1862,8 @@
             const wishEl = document.getElementById('guest-wish');
             const submitBtn = document.getElementById('submit-wish-btn');
 
-            const name = nameEl ? nameEl.value.trim() : '';
-            const wish = wishEl ? wishEl.value.trim() : '';
+            const name = nameEl ? nameEl.value.trim().slice(0, MAX_NAME_CHARS) : '';
+            const wish = wishEl ? wishEl.value.trim().slice(0, MAX_WISH_CHARS) : '';
             if (!name || !wish) return;
 
             const dateLabelMs = new Date().toLocaleDateString('ms-MY', {
@@ -1836,6 +1910,7 @@
 
                 if (nameEl) nameEl.value = '';
                 if (wishEl) wishEl.value = '';
+                updateWishCounters();
 
                 isSubmittingWish = false;
                 if (submitBtn) submitBtn.disabled = false;
@@ -1869,12 +1944,7 @@
             applyLanguage('ms', false);
             renderScannableQR(getShareTargetUrl());
             fetchLiveWishes(false);
-
-            const audioEl = document.getElementById('bg-song');
-            if (audioEl) {
-                audioEl.playbackRate = 1.0;
-                audioEl.addEventListener('loadedmetadata', seekSongToStart, { once: true });
-            }
+            ensureYouTubePlayer();
 
             setInterval(() => {
                 if (!document.hidden && !isSubmittingWish) {
@@ -1892,6 +1962,12 @@
             if (wishForm) {
                 wishForm.addEventListener('submit', submitWish);
             }
+
+            const nameEl = document.getElementById('guest-name');
+            const wishEl = document.getElementById('guest-wish');
+            if (nameEl) nameEl.addEventListener('input', updateWishCounters);
+            if (wishEl) wishEl.addEventListener('input', updateWishCounters);
+            updateWishCounters();
         });
 
         window.addEventListener('load', () => {
